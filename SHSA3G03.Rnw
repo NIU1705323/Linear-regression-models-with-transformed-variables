@@ -1,0 +1,317 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage[all]{hypcap}
+%\usepackage{bbm}              % for \mathbbm
+\newcommand{\I}{\mathbb{1}}  % shortcut for indicator function
+
+\bibliographystyle{unsrt}
+
+\title{Statistics in Health Sciences \\Linear regression models with transformed variables\\ Assignment 3; Group 03}
+\author{1711342 Roger Guitart Casals; 1707055 Sergi Resina Xirgo \\ 1705323 Lucca Bergonzini Flores; 1702697 Àlex Vega Tomàs}
+\date{13/12/2026}
+
+\begin{document}
+\maketitle
+
+<<libraries1, include=FALSE>>=
+library(tidyr)
+library(dplyr)
+library(xtable)
+library(epitools)
+library(readxl)
+@
+
+\section{Introduction}
+\label{sec:seccio1}
+
+The aim of this assignment is to fit linear regression models with transformed variables and interpret the fitted models in the original space of the variables. Data modeling will be performed using the R package tlm. You will apply the methods in two independent data modeling problems, which are introduced in sections \ref{sec:seccio2} and \ref{sec:seccio3}, respectively.
+
+\vspace{1cm}
+\section{Head circumference growth in children}
+\label{sec:seccio2}
+
+In this data analysis problem, our aim is to model and interpret the relationship between standards\footnote{A kind of population average.} of head circumference, in girls and boys, and age, from birth to 5 years. You will work with data provided by the World Health Organization (WHO).
+
+\subsection{Data}
+\label{sec:sub2.1}
+
+You will work with data on standards for head circumference in girls and boys from birth to 5 years, according to data provided by the WHO. The data files of interest are \texttt{hcfa-girls-0-5-zscores.xlsx} and \texttt{hcfa-boys-0-5-zscores.xlsx}, for girls and boys, respectively, which can be downloaded from 
+\url{https://www.who.int/tools/childgrowth-standards/standards/head-circumference-for-age}. 
+To download these files, go to section “Tables”, subsections “z-scores: girls” and “z-scores: boys”, and then download the Excel files under labels “Girls table- Head circumference for age: Birth to 5 years (z-scores)” and “Boys table- Head circumference for age: Birth to 5 years (z-scores)”. In each of the two \texttt{xlsx} files, the variables of interest are the child age in months, Month, and the mean\footnote{M is a mean value because it represents an average (standard) of the age-specific head circumferences in the population.} head circumference in cm, \texttt{M}. Once you have downloaded the \texttt{xlsx} files:
+
+\begin{enumerate}
+\item[1.] Read each of the \texttt{xlsx} files into a \textit{data.frame}. \textbf{Hint:} You can use the \texttt{read\_xlsx()} function in the R package readxl.
+\item[2.] Merge the two \textit{data.frames} in a single one, including three columns: age, head circumference for girls and head circumference for boys.
+\item[3.] Exclude data at birth (i.e., at month 0).
+\item[4.] Relabel the columns of the final \textit{data.frame} properly.
+\end{enumerate}
+\textbf{Show here your R code to get your final \textit{data.frame.}}
+
+<<data2, echo=TRUE>>=
+boys  <- read_xlsx("hcfa-boys-0-5-zscores.xlsx")
+girls <- read_xlsx("hcfa-girls-0-5-zscores.xlsx")
+
+# Ja ho faig després
+@
+
+\subsection{Data visualization}
+\label{sec:sub2.2}
+
+In this section, you will graphically explore the relationship between head circumference
+and age. First, you will create and show a figure and then, you will be asked for an
+interpretation.
+
+\subsubsection{Plot design}
+\label{sec:sub2.2.1}
+
+Create a graphical visualization of the data, named Figure 1, as follows:
+
+\begin{enumerate}
+\item[1.] Figure 1 must include two plots, one of them on the left and another on the right. 
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
+\item[2.] Both plots must represent age (in months) in the horizontal axis and head circumference (in cm) in the vertical axis.
+\item[3.] In each of the two plots, represent girls and boys all together, using different colors
+and symbols to distinguish sexes. Include a legend in the plot to identify sexes.
+\item[4.] The plot on the right must represent the age in logarithmic scale but its labels values
+must be shown in the natural scale (i.e in months instead of in logarithm of months,
+which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "x", ...).}
+\item[5.] For the sake of comparability, both plots must show the same labels values for the
+vertical axis. For the horizontal axis, left plot must show labels values in arithmetic
+progression (e.g., 0, 10, 20, 30, ...), while right plot must show labels values in
+geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend
+on data values (e.g., if values of head circumference or age in the data set change,
+axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+<<hint1, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+axis(1, at = ...)
+axis(2, at = ...)
+@
+\item[6.] Figure 1 must show a single title shared by the two plots, instead of a 
+\texttt{main} for each plot. \textbf{Hint:} Use
+<<hint2, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+par(mfrow = c(1, 2), oma = c(0, 0, ..., 0))
+plot(..., main = "", ...) # left plot
+plot(..., main = "", ...) # right plot
+title(..., outer = TRUE, line = ...)
+@
+\item[7.] Figure 1 must include a detailed caption.
+\end{enumerate}
+\textbf{Show here your R code to create Figure 1.}
+
+<<figure1, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+# Ja ho faig després
+@
+
+\subsubsection{Interpretation}
+\label{sec:sub2.2.2}
+
+Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
+relationship between head circumference and age.
+
+Explicació super xula:
+
+\subsection{Modeling}
+\label{sec:sub2.3}
+
+The investigators suspect that head circumference grows with age in a logarithmic fashion.
+Hence, they are interested in fitting the following regression model, separately for girls and
+boys (i.e., two separated models to be fitted):
+
+\begin{equation}
+\label{eq:equa1}
+9 + 10 = 21
+\end{equation}
+where $\beta$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
+error term.
+
+Assuming that \texttt{M} in model equation (\ref{eq:equa1}) is measured in cm, what are the units of $\beta_0$, $\beta$
+and $\sigma$? Why?
+
+Explicació super xula:
+
+\subsubsection{Model fitting}
+\label{sec:sub2.3.1}
+
+\begin{enumerate}
+\item[1.] For each sex, fit model (\ref{eq:equa1}) using the R package tlm. Explain how do you decide the
+setting of the arguments in the \texttt{tlm()} function.
+
+\textbf{Show here your R code.}
+<<model1, echo=TRUE>>=
+# Ja ho faig després
+@
+Explicació super xula:
+
+\item[2.] Create Figure 2 showing the fitted model in the original space of the variables,
+including the observations. Figure 2 must include two plots: one on the left for
+girls and another on the right for boys. Figure 2 must include a detailed caption.
+Comment the most relevant aspects you consider (maximum 100 words).
+
+\textbf{Show here your R code.}
+<<figure2, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+# Ja ho faig després
+@
+Explicació super xula:
+\end{enumerate}
+
+
+\subsection{Results}
+\label{sec:sub2.4}
+
+According to the modeling results, write a paragraph (maximum 100 words) summarizing
+(including both point estimate and 95\% confidence intervals) the results for the relationship between head circumference and age. Choose additive, relative or percent changes
+properly. Indicate units and measures (i.e., mean, median, ...). The text should be easily
+understood by a investigator without advanced training in statistics.
+
+Explicació super xula:
+
+
+\vspace{1cm}
+\section{Modeling ${\mathbf{PM_{10}}}$ with ${\mathbf{SO_2}}$ in an air pollution data set}
+\label{sec:seccio3}
+
+In this second data analysis problem, our aim is to model and interpret the relationship
+between the daily maximum ${\mathrm{PM_{10}}}$ level and the daily maximum ${\mathrm{SO_2}}$ level, adjusting for
+the season (summer/winter). Specifically, we are interested in fitting a regression model
+to explain ${\mathrm{PM_{10}}}$ level with ${\mathrm{SO_2}}$ level and the season indicator.
+
+\subsection{Data}
+\label{sec:sub3.1}
+
+You will work with the data set \texttt{ap}, stored in the \texttt{ap.RData} file. 
+The \textit{data.frame} \texttt{ap} is a clean version of the raw 
+data\footnote{\url{https://vincentarelbundock.github.io/Rdatasets/doc/texmex/summer.html}} 
+on air pollution from Leeds (U.K.) city centre, collected from 1994 to 1998. 
+The \texttt{ap} data set includes the following variables:
+
+\begin{enumerate}
+\item[$\bullet$] \texttt{O3}: Daily maximum ozone in ppb (parts per billion).
+\item[$\bullet$] \texttt{NO2}: Daily maximum ${\mathrm{NO_2}}$ in ppb.
+\item[$\bullet$] \texttt{NO}: Daily maximum ${\mathrm{NO}}$ in ppb.
+\item[$\bullet$] \texttt{SO2}: Daily maximum ${\mathrm{SO_2}}$ in ppb.
+\item[$\bullet$] \texttt{PM10}: Daily maximum ${\mathrm{PM_{10}}}$ in µg/m3.
+\item[$\bullet$] \texttt{season}: A factor with levels summer (for observations that correspond to the months
+of April to July inclusive) and winter (for observations that correspond to the
+months of November to February inclusive).
+\end{enumerate}
+
+Data can be loaded with
+<<data3, echo=TRUE>>=
+load("ap.RData")
+@
+
+\subsection{Data visualization}
+\label{sec:sub3.2}
+
+In this section, you will graphically explore the relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels,
+taking into account the season indicator. First, you will create and show a figure and then,
+you will be asked for an interpretation
+
+\subsubsection{Plot design}
+\label{sec:sub3.2.1}
+
+Create a graphical visualization of the data, named Figure 3, as follows:
+
+\begin{enumerate}
+\item[1.] Figure 3 must include two plots, one of them on the left and another on the right. 
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
+\item[2.] Both plots must represent ${\mathrm{SO_2}}$ levels (in ppb) in the horizontal axis and ${\mathrm{PM_{10}}}$ levels (in ${\mathrm{\mu g/m^3}}$) in the vertical axis.
+\item[3.] In each of the two plots, represent data for the two seasons together, using different
+colors and symbols to distinguish seasons. Include a legend in the plot to identify
+seasons.
+\item[4.] The plot on the right must represent both ${\mathrm{SO_2}}$ and ${\mathrm{PM_{10}}}$ 
+levels in logarithmic scale but their labels values must be shown in the natural scale 
+(i.e in ppb and ${\mathrm{\mu g/m^3}}$,
+respectively, instead of in logarithm of ppb and logarithm of ${\mathrm{\mu g/m^3}}$, which would
+not make sense). \textbf{Hint:} Use \texttt{plot(log = "xy", ...).}
+\item[5.] For the right plot, both horizontal and vertical axes must show labels values in
+geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend
+on data values (e.g., if values of ${\mathrm{PM_{10}}}$ or ${\mathrm{SO_2}}$ in the data set change, axes labels
+values should update automatically). \textbf{Hint:} Use, if needed,
+<<hint3, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+plot(..., ylim = ..., xaxt = "n", yaxt = "n")
+axis(1, at = ...)
+axis(2, at = ...)
+@
+\item[6.] Figure 3 must show a single title shared by the two plots, instead of a 
+\texttt{main} for each plot. \textbf{Hint:} Use
+<<hint4, eval=FALSE>>=
+# you need to fill in "..." with convenient values and/or argument = value
+par(mfrow = c(1, 2), oma = c(0, 0, ..., 0))
+plot(..., main = "", ...) # left plot
+plot(..., main = "", ...) # right plot
+title(..., outer = TRUE, line = ...)
+@
+\item[7.] Figure 3 must include a detailed caption.
+\end{enumerate}
+\textbf{Show here your R code to create Figure 3.}
+
+
+<<figure3, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+# Ja ho faig després
+@
+
+\subsubsection{Interpretation}
+\label{sec:sub3.2.2}
+
+Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional
+relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels
+
+Explicació super xula:
+
+\subsection{Modeling}
+\label{sec:sub3.3}
+
+The investigators are interested in fitting the following power law for ${\mathrm{PM_{10}}}$ levels as a
+function of ${\mathrm{SO_2}}$ levels and season. Specifically, the model to be fitted is
+
+\begin{equation}
+\label{eq:equa2}
+9 + 10 = 21
+\end{equation}
+where:
+
+\begin{enumerate}
+\item[$\bullet$] 
+\item[$\bullet$] 
+\item[$\bullet$] 
+\item[$\bullet$] 
+\item[$\bullet$] 
+\end{enumerate}
+
+
+\begin{enumerate}
+\item[1.] 
+\item[2.] 
+\item[3.] 
+\item[4.] 
+\item[5.] 
+\item[6.] 
+\item[7.] 
+\item[8.] 
+\item[9.] 
+\item[10.] 
+\end{enumerate}
+
+\vspace{1cm}
+\section{Use of artificial intelligence}
+\label{sec:seccio4}
+
+
+
+\vspace{1cm}
+\begin{thebibliography}{9} 
+\end{thebibliography}
+
+\end{document}
