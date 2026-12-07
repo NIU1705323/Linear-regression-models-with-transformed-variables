@@ -59,7 +59,14 @@ To download these files, go to section “Tables”, subsections “z-scores: gi
 boys  <- read_xlsx("hcfa-boys-0-5-zscores.xlsx")
 girls <- read_xlsx("hcfa-girls-0-5-zscores.xlsx")
 
-# Ja ho faig després
+boys.frame <- data.frame(boys)
+girls.frame <- data.frame(girls)
+
+merged.frame <- data.frame(
+  age = boys.frame$Month,
+  hc_g = girls.frame$M,
+  hc_b = boys.frame$M
+)
 @
 
 \subsection{Data visualization}
@@ -109,7 +116,41 @@ title(..., outer = TRUE, line = ...)
 \textbf{Show here your R code to create Figure 1.}
 
 <<figure1, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
-# Ja ho faig després
+
+xtick <- pretty(range(merged.frame$age))
+xtick <- xtick[xtick >= min(merged.frame$age) 
+               & xtick <= max(merged.frame$age)]
+ytick <- pretty(range(c(merged.frame$hc_g, merged.frame$hc_b)))
+ytick <- ytick[ytick >= min(c(merged.frame$hc_g, merged.frame$hc_b)) 
+               & ytick <= max(c(merged.frame$hc_g, merged.frame$hc_b))]
+
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0)) # Apartat (a)
+
+# left plot 
+plot(merged.frame$hc_g, type = "l",
+     xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     col = 'red',
+     xlab = "Age (in months)",
+     ylab = "Head circumference (in cm)",
+     main = "Natural scale")
+axis(1, at = xtick, labels = xtick)
+axis(2, at = ytick, labels = ytick)
+lines(merged.frame$hc_b, type = "l", col = 'green')
+
+# right plot
+plot(merged.frame$hc_g, type = "l", log = "x",
+     xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     col = 'red',
+     xlab = "Age (in months)",
+     ylab = "Head circumference (in cm)",
+     main = "Logarithmic scale")
+axis(1, at = xtick, labels = xtick)
+axis(2, at = ytick, labels = ytick)
+lines(merged.frame$hc_b, type = "l", col = 'green')
+
+# Títol compartit
+title("Test title", outer = TRUE, line = 1)
+legend(x = "topright", legend="Test legend")
 @
 
 \subsubsection{Interpretation}
@@ -133,7 +174,7 @@ boys (i.e., two separated models to be fitted):
 \end{equation}
 where $\beta$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
 error term.
-
+% 
 Assuming that \texttt{M} in model equation (\ref{eq:equa1}) is measured in cm, what are the units of $\beta_0$, $\beta$
 and $\sigma$? Why?
 
