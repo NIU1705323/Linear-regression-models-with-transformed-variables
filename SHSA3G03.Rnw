@@ -68,6 +68,8 @@ merged.frame <- data.frame(
   hc_g = girls.frame$M,
   hc_b = boys.frame$M
 )
+
+merged.frame <- subset(merged.frame, age!=0)
 @
 
 \subsection{Data visualization}
@@ -118,40 +120,39 @@ title(..., outer = TRUE, line = ...)
 
 <<figure1, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
 
-xtick <- pretty(range(merged.frame$age))
-xtick <- xtick[xtick >= min(merged.frame$age) 
-               & xtick <= max(merged.frame$age)]
-ytick <- pretty(range(c(merged.frame$hc_g, merged.frame$hc_b)))
-ytick <- ytick[ytick >= min(c(merged.frame$hc_g, merged.frame$hc_b)) 
-               & ytick <= max(c(merged.frame$hc_g, merged.frame$hc_b))]
+xleft  <- seq(0, ceiling(max(merged.frame$age)), 10)
+xright <- 2^seq(0, ceiling(log2(max(merged.frame$age))))
+ytick <- range(c(merged.frame$hc_g, merged.frame$hc_b))
 
 par(mfrow = c(1, 2), oma = c(0, 0, 3, 0)) # Apartat (a)
 
 # left plot 
-plot(merged.frame$hc_g, type = "l",
+plot(merged.frame$age, merged.frame$hc_g, type = "l",
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     ylim = ytick,
      col = 'red',
      xlab = "Age (in months)",
      ylab = "Head circumference (in cm)",
      main = "Natural scale")
-axis(1, at = xtick, labels = xtick)
-axis(2, at = ytick, labels = ytick)
+axis(1, at = xleft, labels = xleft)
+axis(2, at = pretty(ytick), labels = pretty(ytick))
 legend("bottomright", legend = c("Girls", "Boys"),
        col = c("red", "green"), lty = 1)
-lines(merged.frame$hc_b, type = "l", col = 'green')
+lines(merged.frame$age, merged.frame$hc_b, type = "l", col = 'green')
 
 # right plot
-plot(merged.frame$hc_g, type = "l", log = "x",
+plot(merged.frame$age, merged.frame$hc_g, type = "l", log = "x",
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     ylim = ytick,
      col = 'red',
      xlab = "Age (in months)",
      ylab = "Head circumference (in cm)",
      main = "Logarithmic scale")
-axis(1, at = xtick, labels = xtick)
-axis(2, at = ytick, labels = ytick)
+axis(1, at = xright, labels = xright)
+axis(2, at = pretty(ytick), labels = pretty(ytick))
 legend("bottomright", legend = c("Girls", "Boys"),
        col = c("red", "green"), lty = 1)
-lines(merged.frame$hc_b, type = "l", col = 'green')
+lines(merged.frame$age, merged.frame$hc_b, type = "l", col = 'green')
 
 # Títol compartit
 title("Test title", outer = TRUE, line = 1)
@@ -317,7 +318,7 @@ xright <- 2^seq(0, ceiling(log2(max(ap$SO2))))
 yright <- 2^seq(0, ceiling(log2(max(ap$PM10))))
 
 # left plot 
-plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p",
+plot(x=ap_summer$SO2, y=ap_summer$PM10, pch=25,
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
      col = "red",
      xlab = "SO2 (in ppb)",
@@ -326,12 +327,12 @@ plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p",
 axis(1, at = xleft, labels = xleft)
 axis(2, at = yleft, labels = yleft)
 legend("bottomright", legend = c("Summer", "Winter"),
-       col = c("red", "blue"), pch = 16)
-points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue")
+       col = c("red", "blue"), pch = c(25,24))
+points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue", pch=24)
 
 
 # right plot
-plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p", log = "xy",
+plot(x=ap_summer$SO2, y=ap_summer$PM10, pch=25, log = "xy",
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
      col = "red",
      xlab = "SO2 (in ppb)",
@@ -340,8 +341,8 @@ plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p", log = "xy",
 axis(1, at = xright, labels = xright)
 axis(2, at = yright, labels = yright)
 legend("bottomright", legend = c("Summer", "Winter"),
-       col = c("red", "blue"), pch = 16)
-points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue")
+       col = c("red", "blue"), pch = c(25,24))
+points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue", pch=24)
 
 # Títol compartit
 title("Test title", outer = TRUE, line = 1)
