@@ -4,7 +4,7 @@
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{amsmath}
-\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
 \usepackage{enumitem}
 \usepackage{amssymb}
 \usepackage{hyperref}
@@ -27,6 +27,7 @@ library(dplyr)
 library(xtable)
 library(epitools)
 library(readxl)
+library(tlm)
 @
 
 \section{Introduction}
@@ -79,10 +80,10 @@ interpretation.
 \subsubsection{Plot design}
 \label{sec:sub2.2.1}
 
-Create a graphical visualization of the data, named Figure 1, as follows:
+Create a graphical visualization of the data, named Figure \ref{fig:figure1}, as follows:
 
 \begin{enumerate}
-\item[1.] Figure 1 must include two plots, one of them on the left and another on the right. 
+\item[1.] Figure \ref{fig:figure1} must include two plots, one of them on the left and another on the right. 
 \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
 \item[2.] Both plots must represent age (in months) in the horizontal axis and head circumference (in cm) in the vertical axis.
 \item[3.] In each of the two plots, represent girls and boys all together, using different colors
@@ -102,7 +103,7 @@ plot(..., ylim = ..., xaxt = "n", yaxt = "n")
 axis(1, at = ...)
 axis(2, at = ...)
 @
-\item[6.] Figure 1 must show a single title shared by the two plots, instead of a 
+\item[6.] Figure \ref{fig:figure1} must show a single title shared by the two plots, instead of a 
 \texttt{main} for each plot. \textbf{Hint:} Use
 <<hint2, eval=FALSE>>=
 # you need to fill in "..." with convenient values and/or argument = value
@@ -111,9 +112,9 @@ plot(..., main = "", ...) # left plot
 plot(..., main = "", ...) # right plot
 title(..., outer = TRUE, line = ...)
 @
-\item[7.] Figure 1 must include a detailed caption.
+\item[7.] Figure \ref{fig:figure1} must include a detailed caption.
 \end{enumerate}
-\textbf{Show here your R code to create Figure 1.}
+\textbf{Show here your R code to create Figure \ref{fig:figure1}.}
 
 <<figure1, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
 
@@ -135,6 +136,8 @@ plot(merged.frame$hc_g, type = "l",
      main = "Natural scale")
 axis(1, at = xtick, labels = xtick)
 axis(2, at = ytick, labels = ytick)
+legend("bottomright", legend = c("Girls", "Boys"),
+       col = c("red", "green"), lty = 1)
 lines(merged.frame$hc_b, type = "l", col = 'green')
 
 # right plot
@@ -146,17 +149,19 @@ plot(merged.frame$hc_g, type = "l", log = "x",
      main = "Logarithmic scale")
 axis(1, at = xtick, labels = xtick)
 axis(2, at = ytick, labels = ytick)
+legend("bottomright", legend = c("Girls", "Boys"),
+       col = c("red", "green"), lty = 1)
 lines(merged.frame$hc_b, type = "l", col = 'green')
 
 # Títol compartit
 title("Test title", outer = TRUE, line = 1)
-legend(x = "topright", legend="Test legend")
+
 @
 
 \subsubsection{Interpretation}
 \label{sec:sub2.2.2}
 
-Explain (maximum 60 words) how Figure 1 can help in assuming an appropriate functional
+Explain (maximum 60 words) how Figure \ref{fig:figure1} can help in assuming an appropriate functional
 relationship between head circumference and age.
 
 Explicació super xula:
@@ -193,14 +198,15 @@ setting of the arguments in the \texttt{tlm()} function.
 @
 Explicació super xula:
 
-\item[2.] Create Figure 2 showing the fitted model in the original space of the variables,
-including the observations. Figure 2 must include two plots: one on the left for
-girls and another on the right for boys. Figure 2 must include a detailed caption.
+\item[2.] Create Figure \ref{fig:figure2} showing the fitted model in the original space of the variables,
+including the observations. Figure \ref{fig:figure2} must include two plots: one on the left for
+girls and another on the right for boys. Figure \ref{fig:figure2} must include a detailed caption.
 Comment the most relevant aspects you consider (maximum 100 words).
 
 \textbf{Show here your R code.}
 <<figure2, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
 # Ja ho faig després
+plot(1,1) # Per a que l'indexació sigui correcta
 @
 Explicació super xula:
 \end{enumerate}
@@ -261,10 +267,10 @@ you will be asked for an interpretation
 \subsubsection{Plot design}
 \label{sec:sub3.2.1}
 
-Create a graphical visualization of the data, named Figure 3, as follows:
+Create a graphical visualization of the data, named Figure \ref{fig:figure3}, as follows:
 
 \begin{enumerate}
-\item[1.] Figure 3 must include two plots, one of them on the left and another on the right. 
+\item[1.] Figure \ref{fig:figure3} must include two plots, one of them on the left and another on the right. 
 \textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
 \item[2.] Both plots must represent ${\mathrm{SO_2}}$ levels (in ppb) in the horizontal axis and ${\mathrm{PM_{10}}}$ levels (in ${\mathrm{\mu g/m^3}}$) in the vertical axis.
 \item[3.] In each of the two plots, represent data for the two seasons together, using different
@@ -285,7 +291,7 @@ plot(..., ylim = ..., xaxt = "n", yaxt = "n")
 axis(1, at = ...)
 axis(2, at = ...)
 @
-\item[6.] Figure 3 must show a single title shared by the two plots, instead of a 
+\item[6.] Figure \ref{fig:figure3} must show a single title shared by the two plots, instead of a 
 \texttt{main} for each plot. \textbf{Hint:} Use
 <<hint4, eval=FALSE>>=
 # you need to fill in "..." with convenient values and/or argument = value
@@ -294,55 +300,162 @@ plot(..., main = "", ...) # left plot
 plot(..., main = "", ...) # right plot
 title(..., outer = TRUE, line = ...)
 @
-\item[7.] Figure 3 must include a detailed caption.
+\item[7.] Figure \ref{fig:figure3} must include a detailed caption.
 \end{enumerate}
-\textbf{Show here your R code to create Figure 3.}
+\textbf{Show here your R code to create Figure \ref{fig:figure3}.}
 
 
 <<figure3, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
-# Ja ho faig després
+
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0)) # Apartat (a)
+ap_summer <- subset(ap, season=="summer")
+ap_winter <- subset(ap, season=="winter")
+
+xleft  <- pretty(range(ap$SO2))
+yleft  <- pretty(range(ap$PM10))
+xright <- 2^seq(0, ceiling(log2(max(ap$SO2))))
+yright <- 2^seq(0, ceiling(log2(max(ap$PM10))))
+
+# left plot 
+plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p",
+     xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     col = "red",
+     xlab = "SO2 (in ppb)",
+     ylab = expression(paste("PM10 (in ", mu, "g/m"^3, ") (Expression)")),
+     main = "Natural scale")
+axis(1, at = xleft, labels = xleft)
+axis(2, at = yleft, labels = yleft)
+legend("bottomright", legend = c("Summer", "Winter"),
+       col = c("red", "blue"), pch = 16)
+points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue")
+
+
+# right plot
+plot(x=ap_summer$SO2, y=ap_summer$PM10, type = "p", log = "xy",
+     xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     col = "red",
+     xlab = "SO2 (in ppb)",
+     ylab = "PM10 (in \u03BCg/m\u00B3) (Unicode)",
+     main = "Logarithmic scale")
+axis(1, at = xright, labels = xright)
+axis(2, at = yright, labels = yright)
+legend("bottomright", legend = c("Summer", "Winter"),
+       col = c("red", "blue"), pch = 16)
+points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue")
+
+# Títol compartit
+title("Test title", outer = TRUE, line = 1)
 @
+
+Per algun motiu no em compila be el simbol de mu, pero si el unicode
 
 \subsubsection{Interpretation}
 \label{sec:sub3.2.2}
 
-Explain (maximum 60 words) how Figure 3 can help in assuming an appropriate functional
+Explain (maximum 60 words) how Figure \ref{fig:figure3} can help in assuming an appropriate functional
 relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels
 
 Explicació super xula:
 
 \subsection{Modeling}
 \label{sec:sub3.3}
-
 The investigators are interested in fitting the following power law for ${\mathrm{PM_{10}}}$ levels as a
 function of ${\mathrm{SO_2}}$ levels and season. Specifically, the model to be fitted is
-
 \begin{equation}
 \label{eq:equa2}
-9 + 10 = 21
+P = \gamma_0 S^{\gamma_1} \gamma_2 ^ Z \delta,
 \end{equation}
 where:
-
 \begin{enumerate}
-\item[$\bullet$] 
-\item[$\bullet$] 
-\item[$\bullet$] 
-\item[$\bullet$] 
-\item[$\bullet$] 
+\item[$\bullet$] P is a dimensionless version of PM10 defined as $P = \frac{PM_{10}}{1 \mu g/m^3}$ (i.e., P has no units),
+\item[$\bullet$] S is a dimensionless version of SO2 defined as S = $\frac{SO_2}{1ppb}$ (i.e., S has no units),
+\item[$\bullet$] Z is a binary indicator of season defined as Z = 0 for summer and Z = 1 for winter (i.e., Z has no units),
+\item[$\bullet$] $\gamma_0$, $\gamma_1$ and $\gamma_2$ are unknown coefficients to be estimated,
+\item[$\bullet$] $\delta$, assumed to follow a $LogN(\mu = 0, \sigma^2 )$ distribution, is a multiplicative error term for accounting for the part of the variability of PM10 that is not explained by SO2
+and season.
 \end{enumerate}
 
-
 \begin{enumerate}
-\item[1.] 
-\item[2.] 
-\item[3.] 
-\item[4.] 
-\item[5.] 
-\item[6.] 
-\item[7.] 
-\item[8.] 
-\item[9.] 
-\item[10.] 
+\item[1.] Prove, showing all your mathematical derivations, that model (\ref{eq:equa2}) can be rewritten
+as the following linear regression model:\\
+\begin{equation}
+\log(P) = \beta_0 + \beta_1 \log(S) + \beta_2 Z + \epsilon
+\label{eq:equa3}
+\end{equation}
+As $P$, $S$, $\delta$ always take positive values, so should the predicted value for $\gamma_0$ and $\gamma_2$ (so we impose it). Considering this, we can take the logarithm in both sides of (\ref{eq:equa2}) and use logarithm properties to separate the terms.
+\begin{equation}
+\log(P) = \log(\gamma_0 S^{\gamma_1} \gamma_2 ^ Z \delta) \iff \log(P) = \log(\gamma_0) + \gamma_1 \log(S) + Z \log(\gamma_2) + \log(\delta)
+\nonumber
+\end{equation}
+Now, re-writing the functions of $\gamma$ as $\beta$ and $\log(\delta)$ as $\epsilon$, we get what we required. Note that because of the image of the logarithm is only positive, the restrictions on $\gamma$ do not apply to $\beta$.
+\begin{equation}
+\iff \log(P) = \beta_0 + \beta_1 \log(S) + \beta_2 Z + \epsilon
+\nonumber
+\end{equation}
+\item[2.] Write $\beta_0$, $\beta_1$, $\beta_2$ and $\epsilon$ as a function of $\gamma_0$, $\gamma_1$, $\gamma_2$ and $\delta$.
+\begin{enumerate}
+\item[$\bullet$] $\beta_0(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\gamma_0)$
+\item[$\bullet$] $\beta_1(\gamma_0, \gamma_1, \gamma_2, \delta)=\gamma_1$
+\item[$\bullet$] $\beta_2(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\gamma_2)$
+\item[$\bullet$] $\epsilon(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\delta)$
+\end{enumerate}
+\item[3.] What are the units of $\beta_0$ , $\beta_1$ , $\beta_2$ and $\epsilon$? Why?\\
+$\log(P)$ and $\log(S)$ are dimensionless because they are images of a logarithm and Z is dimensionless by definition. This and (\ref{eq:equa3}) imply $\beta_0$, $\beta_1$, $\beta_2$, $\epsilon$ must have the same units as $\log(P)$ which are non.
+\item[4.] What are the units of $\gamma_0$ , $\gamma_1$ , $\gamma_2$ and $\delta$? Why?\\
+In 3.3.2 we see all $\gamma_0$ , $\gamma_1$ , $\gamma_2$ and $\delta$ are either images of a logarithm or exactly a dimensionless variable. Because of these we can conclude the must not have units.
+\item[5.] What probability distribution follows $\epsilon$? Why?\\
+By definition, taking the log of a random variable with distribution $LogN(\mu = 0, \sigma^2)$, results in a random variable with distribution $N(\mu = 0, \sigma^2 )$.
+\item[6.] Use the tlm package to estimate $\beta_1$. Provide both point estimate and 95\% confidence
+interval?\\
+<<3.6, echo=TRUE, eval=TRUE>>=
+ap[["logP"]]<-log(ap[["PM10"]])
+ap[["logS"]]<-log(ap[["SO2"]])
+mod<-tlm(logP ~ logS + season, data=ap, ypow=0, xpow=0)
+beta_1<-mod$model$coefficients[2]
+beta_1_print<-sprintf("%.2f", beta_1)
+interval<-confint(mod$model, parm = "logS", level = 0.95)
+left_int<-sprintf("%.2f", interval[1])
+right_int<-sprintf("%.2f", interval[2])
+@
+The estimate for $\beta_1$ is \Sexpr{beta_1_print} with [\Sexpr{left_int}, \Sexpr{right_int}] as 95\% confidence interval.
+\item[7.] Show a diagnosis plot for the fitted model (\ref{eq:equa3}) and the corresponding diagnosis plot
+for the linear regression model for PM10 levels as a function of SO2 levels, adjusting
+for season, but without any variable transformation, i.e., fitting the following linear
+regression model to the scatter plot in Figure \ref{fig:figure3} left:\\
+<<3.7, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+plot(mod, xname = "S", yname = "P", observed = TRUE)
+
+# Tampoc se que fer xd
+modlin <- lm(PM10 ~ SO2 + season, data = ap)
+plot(modlin)
+@
+\item[8.] According to the fitted model (\ref{eq:equa3}), what is the season-adjusted effect of a 10\% increase
+in the SO2 level on the PM10 level? Provide both point estimate and 95\% confidence
+interval. Compute the results in the two following ways:\\
+\begin{enumerate}
+\item Using the effect() function in the tlm package.
+<<3.8.1, echo=TRUE, eval=TRUE>>=
+effect1<-effect(mod, r=10)
+effect1_txt<-sprintf("%.2f", effect1$effect$Estimate)
+lower_bound1<-sprintf("%.2f", effect1$effect$`lower95%`)
+higher_bound1<-sprintf("%.2f", effect1$effect$`upper95%`)
+@
+The point estimate for effect using tlm package is \Sexpr{effect1_txt}\% with [\Sexpr{lower_bound1}, \Sexpr{higher_bound1}] as 95\% confidence interval.
+\item Using the formula for the effect.
+<<3.8.2, echo=TRUE, eval=TRUE>>=
+effect2_txt<-sprintf("%.2f", 100(1.1^beta_1-1))
+lower_bound2<-sprintf("%.2f", 100(1.1^interval[1]-1))
+higher_bound2<-sprintf("%.2f", 100(1.1^interval[2]-1))
+@
+The point estimate for effect using formula is XXXXX\% with [LLLLL, HHHHH] as 95\% confidence interval.
+\end{enumerate}
+\item[9.] According to the fitted model (\ref{eq:equa3}), write a sentence summarizing (numerically) the
+season-adjusted relationship between PM10 and SO2. Report proper additive or relative changes and indicate what measure of the outcome has been modeled. Provide both point estimate and 95\% confidence interval.\\
+Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated to a \Sexpr{effect1_txt}\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between LLLLL and HHHHH.\\
+\item[10.] Coefficient $\gamma_1$ in model (\ref{eq:equa2}) is known as the law of the power. Use results of the fitted
+model (\ref{eq:equa3}) to provide both point estimate and a 95\% confidence interval for $\gamma_1$.\\
+As seen in 3.3.2, $\gamma_1=\beta_1$, so we use the results from 3.3.6.\\
+The estimate for $\gamma_1$ is \Sexpr{beta_1_print} with [\Sexpr{left_int}, \Sexpr{right_int}] as 95\% confidence interval.
 \end{enumerate}
 
 \vspace{1cm}
