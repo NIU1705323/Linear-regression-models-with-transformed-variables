@@ -119,7 +119,7 @@ title(..., outer = TRUE, line = ...)
 \end{enumerate}
 \textbf{Show here your R code to create Figure \ref{fig:figure1}.}
 
-<<figure1, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+<<figure1, echo=TRUE, eval=TRUE, fig.cap="Comparison of head circumference growth in boys and girls from 1 to 60 months of age. The left panel represents age on a natural scale, whereas the right panel uses a logarithmic scale. Both panels show head circumference in centimeters, with different colors used to distinguish boys and girls.", fig.width=10, fig.height=5, fig.pos="H">>=
 
 xleft  <- seq(0, ceiling(max(merged.frame$age)), 10)
 xright <- 2^seq(0, ceiling(log2(max(merged.frame$age))))
@@ -135,11 +135,13 @@ plot(merged.frame$age, merged.frame$hc_g, type = "l",
      xlab = "Age (in months)",
      ylab = "Head circumference (in cm)",
      main = "Natural scale")
+points(merged.frame$age, merged.frame$hc_g, pch = 16, col = "red")
 axis(1, at = xleft, labels = xleft)
 axis(2, at = pretty(ytick), labels = pretty(ytick))
 legend("bottomright", legend = c("Girls", "Boys"),
-       col = c("red", "green"), lty = 1)
+       col = c("red", "green"), lty = 1, pch = c(16, 17)) 
 lines(merged.frame$age, merged.frame$hc_b, type = "l", col = 'green')
+points(merged.frame$age, merged.frame$hc_b, pch = 17, col = "green")
 
 # right plot
 plot(merged.frame$age, merged.frame$hc_g, type = "l", log = "x",
@@ -149,14 +151,16 @@ plot(merged.frame$age, merged.frame$hc_g, type = "l", log = "x",
      xlab = "Age (in months)",
      ylab = "Head circumference (in cm)",
      main = "Logarithmic scale")
+points(merged.frame$age, merged.frame$hc_g, pch = 16, col = "red")
 axis(1, at = xright, labels = xright)
 axis(2, at = pretty(ytick), labels = pretty(ytick))
 legend("bottomright", legend = c("Girls", "Boys"),
-       col = c("red", "green"), lty = 1)
+       col = c("red", "green"), lty = 1, pch = c(16, 17))
 lines(merged.frame$age, merged.frame$hc_b, type = "l", col = 'green')
+points(merged.frame$age, merged.frame$hc_b, pch = 17, col = "green")
 
 # Títol compartit
-title("Test title", outer = TRUE, line = 1)
+title("Relationship Between Head Circumference and Age Using Linear and Logarithmic Scales", outer = TRUE, line = 1)
 
 @
 
@@ -166,7 +170,7 @@ title("Test title", outer = TRUE, line = 1)
 Explain (maximum 60 words) how Figure \ref{fig:figure1} can help in assuming an appropriate functional
 relationship between head circumference and age.
 
-Explicació super xula:
+The left panel of Figure \ref{fig:figure1} shows that the relationship between head circumference and age is not linear when age is represented on its natural scale. However, the right panel shows that the data for both girls and boys appear approximately linear when age is displayed on a logarithmic scale. This seems to indicate that a regression model based on $\log(\text{Age})$ could be a good choice to describe how head circumference changes with age.
 
 \subsection{Modeling}
 \label{sec:sub2.3}
@@ -177,15 +181,20 @@ boys (i.e., two separated models to be fitted):
 
 \begin{equation}
 \label{eq:equa1}
-9 + 10 = 21
+M = \beta_0 + \beta \log(\text{Month}) + \epsilon,
+\qquad
+\epsilon \sim \mathcal{N}(0,\sigma^2)
 \end{equation}
 where $\beta$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
 error term.
 % 
 Assuming that \texttt{M} in model equation (\ref{eq:equa1}) is measured in cm, what are the units of $\beta_0$, $\beta$
 and $\sigma$? Why?
+\vspace{0.2cm}
 
-Explicació super xula:
+Since $M$ is measured in centimeters, all terms in the model must be expressed in centimeters. Therefore, $\beta_0$ has units of cm. Since $\log(\text{Month})$ is dimensionless, $\beta$ must also have units of cm so that $\beta \log(\text{Month})$ is measured in cm. Finally, $\varepsilon$ has units of cm, and therefore its standard deviation $\sigma$ is also measured in cm.
+
+\vspace{0.2cm}
 
 \subsubsection{Model fitting}
 \label{sec:sub2.3.1}
@@ -196,11 +205,11 @@ setting of the arguments in the \texttt{tlm()} function.
 
 \textbf{Show here your R code.}
 <<model1, echo=TRUE>>=
-# Ja ho faig després
-mod_g<-tlm(hc_g ~ age, data=merged.frame, ypow=0)
-mod_b<-tlm(hc_b ~ age, data=merged.frame, xpow=0)
+mod_g<-tlm(hc_g ~ log(age), data=merged.frame, ypow = 1, xpow=0)
+mod_b<-tlm(hc_b ~ log(age), data=merged.frame, ypow = 1, xpow=0)
 @
-Explicació super xula:
+
+Based on the tlm documentation, ypow = 1 is used because the response variable (head circumference) is not transformed, while xpow = 0 indicates that the explanatory variable (age) has been logarithmically transformed. The argument data = merged.frame identifies the data frame containing the observations used to fit the models.
 
 \item[2.] Create Figure \ref{fig:figure2} showing the fitted model in the original space of the variables,
 including the observations. Figure \ref{fig:figure2} must include two plots: one on the left for
@@ -208,7 +217,7 @@ girls and another on the right for boys. Figure \ref{fig:figure2} must include a
 Comment the most relevant aspects you consider (maximum 100 words).
 
 \textbf{Show here your R code.}
-<<figure2, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+<<figure2, echo=TRUE, eval=TRUE, fig.cap="Fitted model describing the relationship between head circumference and age for girls (left panel) and boys (right panel). Both plots are in the original space of the variables and include the observations.", fig.width=10, fig.height=5, fig.pos="H">>=
 
 xtick <- seq(0, ceiling(max(merged.frame$age)), 10)
 ytick <- pretty(range(c(merged.frame$hc_g, merged.frame$hc_b)))
@@ -217,31 +226,36 @@ par(mfrow = c(1, 2), oma = c(0, 0, 3, 0)) # Apartat (a)
 
 # left plot 
 plot(mod_g, xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
-     type = "transformed", observed = TRUE,
+     type = "original", observed = TRUE,
      xname = "Age (in months)", yname = "Head circumference (in cm)",
      main = "Girls")
 axis(1, at = xtick, labels = xtick)
 axis(2, at = ytick, labels = ytick)
 lines(merged.frame$age, merged.frame$hc_g, type = "l", col="red")
-legend("bottomright", legend = c("Original", "Model"),
-       col = c("red", "black"), lty = 1)
-
+legend("bottomright", legend = c("Original", "Model", "Observations"),
+       col = c("red", "black", "black"), lty = c(1, 1, NA),
+       pch = c(NA, NA, 1), bty = "n")
 # right plot
 plot(mod_b, xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
-     type = "transformed", observed = TRUE,
+     type = "original", observed = TRUE,
      xname = "Age (in months)", yname = "Head circumference (in cm)",
      main = "Boys")
 axis(1, at = xtick, labels = xtick)
 axis(2, at = ytick, labels = ytick)
 lines(merged.frame$age, merged.frame$hc_b, type = "l", col="red")
-legend("bottomright", legend = c("Original", "Model"),
-       col = c("red", "black"), lty = 1)
+legend("bottomright", legend = c("Original", "Model", "Observations"),
+       col = c("red", "black", "black"), lty = c(1, 1, NA),
+       pch = c(NA, NA, 1), bty = "n")
 
 # Títol compartit
-title("Test title", outer = TRUE, line = 1)
+title("Fitted Regression Models for Head Circumference in the Original Scale", outer = TRUE, line = 1)
+
 @
-Explicació super xula:
 \end{enumerate}
+
+Figure \ref{fig:figure2} shows that, for both girls and boys, the values predicted by the model are quite close to the observed values.
+We can observe that head circumference increases with age. This increase is faster during the first months and becomes slower over time
+
 
 
 \subsection{Results}
