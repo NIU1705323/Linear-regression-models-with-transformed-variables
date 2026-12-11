@@ -385,7 +385,10 @@ title("Test title", outer = TRUE, line = 1)
 Explain (maximum 60 words) how Figure \ref{fig:figure3} can help in assuming an appropriate functional
 relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels
 
-Explicació super xula:
+We can see a roughly linear plot in the log-log plot of Figure \ref{fig:figure3},
+which suggests a functional relationship akin to a power law in the natural scale.
+Winter points tend to lie above summer points with this gap increasing as SO2 grows,
+suggesting a seasonal multiplicative effect (due to being in log-log space).
 
 \subsection{Modeling}
 \label{sec:sub3.3}
