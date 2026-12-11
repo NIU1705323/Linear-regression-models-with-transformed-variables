@@ -444,15 +444,15 @@ higher_bound1<-sprintf("%.2f", effect1$effect$`upper95%`)
 The point estimate for effect using tlm package is \Sexpr{effect1_txt}\% with [\Sexpr{lower_bound1}, \Sexpr{higher_bound1}] as 95\% confidence interval.
 \item Using the formula for the effect.
 <<3.8.2, echo=TRUE, eval=TRUE>>=
-effect2_txt<-sprintf("%.2f", 100(1.1^beta_1-1))
-lower_bound2<-sprintf("%.2f", 100(1.1^interval[1]-1))
-higher_bound2<-sprintf("%.2f", 100(1.1^interval[2]-1))
+effect2_txt<-sprintf("%.2f", 100*(1.1^beta_1-1))
+lower_bound2<-sprintf("%.2f", 100*(1.1^interval[1]-1))
+higher_bound2<-sprintf("%.2f", 100*(1.1^interval[2]-1))
 @
-The point estimate for effect using formula is XXXXX\% with [LLLLL, HHHHH] as 95\% confidence interval.
+The point estimate for effect using formula is \Sexpr{effect1_txt}\% with [\Sexpr{lower_bound2}, \Sexpr{higher_bound2}] as 95\% confidence interval.
 \end{enumerate}
 \item[9.] According to the fitted model (\ref{eq:equa3}), write a sentence summarizing (numerically) the
 season-adjusted relationship between PM10 and SO2. Report proper additive or relative changes and indicate what measure of the outcome has been modeled. Provide both point estimate and 95\% confidence interval.\\
-Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated to a \Sexpr{effect1_txt}\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between LLLLL and HHHHH.\\
+Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated to a \Sexpr{effect1_txt}\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between \Sexpr{lower_bound1} and \Sexpr{higher_bound1}\\
 \item[10.] Coefficient $\gamma_1$ in model (\ref{eq:equa2}) is known as the law of the power. Use results of the fitted
 model (\ref{eq:equa3}) to provide both point estimate and a 95\% confidence interval for $\gamma_1$.\\
 As seen in 3.3.2, $\gamma_1=\beta_1$, so we use the results from 3.3.6.\\
