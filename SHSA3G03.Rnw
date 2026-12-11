@@ -21,6 +21,7 @@
 \begin{document}
 \maketitle
 
+
 <<libraries1, include=FALSE>>=
 library(tidyr)
 library(dplyr)
@@ -64,7 +65,7 @@ boys.frame <- data.frame(boys)
 girls.frame <- data.frame(girls)
 
 merged.frame <- data.frame(
-  age = boys.frame$Month,
+  age = boys.frame$Month, # Potser això s'hauria de canviar
   hc_g = girls.frame$M,
   hc_b = boys.frame$M
 )
@@ -196,6 +197,8 @@ setting of the arguments in the \texttt{tlm()} function.
 \textbf{Show here your R code.}
 <<model1, echo=TRUE>>=
 # Ja ho faig després
+mod_g<-tlm(hc_g ~ age, data=merged.frame, ypow=0)
+mod_b<-tlm(hc_b ~ age, data=merged.frame, xpow=0)
 @
 Explicació super xula:
 
@@ -206,8 +209,36 @@ Comment the most relevant aspects you consider (maximum 100 words).
 
 \textbf{Show here your R code.}
 <<figure2, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
-# Ja ho faig després
-plot(1,1) # Per a que l'indexació sigui correcta
+
+xtick <- seq(0, ceiling(max(merged.frame$age)), 10)
+ytick <- pretty(range(c(merged.frame$hc_g, merged.frame$hc_b)))
+
+par(mfrow = c(1, 2), oma = c(0, 0, 3, 0)) # Apartat (a)
+
+# left plot 
+plot(mod_g, xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     type = "transformed", observed = TRUE,
+     xname = "Age (in months)", yname = "Head circumference (in cm)",
+     main = "Girls")
+axis(1, at = xtick, labels = xtick)
+axis(2, at = ytick, labels = ytick)
+lines(merged.frame$age, merged.frame$hc_g, type = "l", col="red")
+legend("bottomright", legend = c("Original", "Model"),
+       col = c("red", "black"), lty = 1)
+
+# right plot
+plot(mod_b, xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
+     type = "transformed", observed = TRUE,
+     xname = "Age (in months)", yname = "Head circumference (in cm)",
+     main = "Boys")
+axis(1, at = xtick, labels = xtick)
+axis(2, at = ytick, labels = ytick)
+lines(merged.frame$age, merged.frame$hc_b, type = "l", col="red")
+legend("bottomright", legend = c("Original", "Model"),
+       col = c("red", "black"), lty = 1)
+
+# Títol compartit
+title("Test title", outer = TRUE, line = 1)
 @
 Explicació super xula:
 \end{enumerate}
@@ -322,7 +353,7 @@ plot(x=ap_summer$SO2, y=ap_summer$PM10, pch=25,
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
      col = "red",
      xlab = "SO2 (in ppb)",
-     ylab = expression(paste("PM10 (in ", mu, "g/m"^3, ") (Expression)")),
+     ylab = expression(paste("PM10 (in ", mu, "g/m"^3, ")")),
      main = "Natural scale")
 axis(1, at = xleft, labels = xleft)
 axis(2, at = yleft, labels = yleft)
@@ -336,7 +367,7 @@ plot(x=ap_summer$SO2, y=ap_summer$PM10, pch=25, log = "xy",
      xaxt = "n", yaxt = "n", # No dibuixar els eixos per defecte
      col = "red",
      xlab = "SO2 (in ppb)",
-     ylab = "PM10 (in \u03BCg/m\u00B3) (Unicode)",
+     ylab = expression(paste("PM10 (in ", mu, "g/m"^3, ")")),
      main = "Logarithmic scale")
 axis(1, at = xright, labels = xright)
 axis(2, at = yright, labels = yright)
@@ -347,8 +378,6 @@ points(x=ap_winter$SO2, y=ap_winter$PM10, col="blue", pch=24)
 # Títol compartit
 title("Test title", outer = TRUE, line = 1)
 @
-
-Per algun motiu no em compila be el simbol de mu, pero si el unicode
 
 \subsubsection{Interpretation}
 \label{sec:sub3.2.2}
