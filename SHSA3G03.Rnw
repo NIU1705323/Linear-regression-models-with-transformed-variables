@@ -266,7 +266,28 @@ According to the modeling results, write a paragraph (maximum 100 words) summari
 properly. Indicate units and measures (i.e., mean, median, ...). The text should be easily
 understood by a investigator without advanced training in statistics.
 
-Explicació super xula:
+<<effect_results, include=FALSE>>=
+effect_g <- effect(mod_g, q = 2, level = 0.95)
+effect_b <- effect(mod_b, q = 2, level = 0.95)
+
+# Girls
+estimate_g <- effect_g$effect$Estimate
+lower_g <- effect_g$effect$`lower95%`
+upper_g <- effect_g$effect$`upper95%`
+
+# Boys
+estimate_b <- effect_b$effect$Estimate
+lower_b <- effect_b$effect$`lower95%`
+upper_b <- effect_b$effect$`upper95%`
+@
+
+The \texttt{effectInfo()} function indicates that the effect of age can be summarized by considering multiplicative changes in age and additive changes in mean head circumference.
+
+We have used \texttt{effect()} to estimate how mean head circumference changes when age doubles. For girls, the estimated increase is
+\Sexpr{sprintf("%.2f", estimate_g)} cm, with a 95\% confidence interval ranging from \Sexpr{sprintf("%.2f", lower_g)} to \Sexpr{sprintf("%.2f", upper_g)} cm. For boys, the estimated increase is \Sexpr{sprintf("%.2f", estimate_b)} cm,
+with a 95\% confidence interval ranging from \Sexpr{sprintf("%.2f", lower_b)} to \Sexpr{sprintf("%.2f", upper_b)} cm.
+
+These results show that mean head circumference increases with age, but the rate of growth gradually decreases.
 
 
 \vspace{1cm}
