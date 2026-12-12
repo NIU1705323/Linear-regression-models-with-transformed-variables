@@ -491,12 +491,15 @@ for the linear regression model for PM10 levels as a function of SO2 levels, adj
 for season, but without any variable transformation, i.e., fitting the following linear
 regression model to the scatter plot in Figure \ref{fig:figure3} left:\\
 <<3.7, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
-plot(mod, xname = "S", yname = "P", observed = TRUE)
 
-# Tampoc se que fer xd
+plot(mod, type = "diagnosis")
+
 modlin <- lm(PM10 ~ SO2 + season, data = ap)
 plot(modlin)
 @
+Q-Q residuals look the same in both models. \\Residuals vs Leverage show that for both models there aren't dangerous outliers, even though in the model without the log-transformations seem closer to significant.\\
+In the case of Residuals vs Fitted we can see modlin has a bigger tail and its residuals are asymmetrically distributed, having a tail to the positive side for small fitted values.\\
+We also can see that Residuals vs Fitted and Scale-Location have a similarity with figure 3. The similarity comes from the fact that fitted values are the predictions of the model, which should resemble the distribution of SO2 so the x-axes should look alike.\\
 \item[8.] According to the fitted model (\ref{eq:equa3}), what is the season-adjusted effect of a 10\% increase
 in the SO2 level on the PM10 level? Provide both point estimate and 95\% confidence
 interval. Compute the results in the two following ways:\\
