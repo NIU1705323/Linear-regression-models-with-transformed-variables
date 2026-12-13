@@ -450,7 +450,7 @@ as the following linear regression model:\\
 \log(P) = \beta_0 + \beta_1 \log(S) + \beta_2 Z + \epsilon
 \label{eq:equa3}
 \end{equation}
-As $P$, $S$, $\delta$ always take positive values, so should the predicted value for $\gamma_0$ and $\gamma_2$ (so we impose it). Considering this, we can take the logarithm in both sides of (\ref{eq:equa2}) and use logarithm properties to separate the terms.
+As $P$, $S$, $\delta$ always take positive values, so should the estimated values for $\gamma_0$ and $\gamma_2$ (so we impose it). Considering this, we can take the logarithm in both sides of (\ref{eq:equa2}) and use logarithm properties to separate the terms.
 \begin{equation}
 \log(P) = \log(\gamma_0 S^{\gamma_1} \gamma_2 ^ Z \delta) \iff \log(P) = \log(\gamma_0) + \gamma_1 \log(S) + Z \log(\gamma_2) + \log(\delta)
 \nonumber
@@ -470,7 +470,7 @@ Now, re-writing the functions of $\gamma$ as $\beta$ and $\log(\delta)$ as $\eps
 \item[3.] What are the units of $\beta_0$ , $\beta_1$ , $\beta_2$ and $\epsilon$? Why?\\
 $\log(P)$ and $\log(S)$ are dimensionless because they are images of a logarithm and Z is dimensionless by definition. This and (\ref{eq:equa3}) imply $\beta_0$, $\beta_1$, $\beta_2$, $\epsilon$ must have the same units as $\log(P)$ which are non.
 \item[4.] What are the units of $\gamma_0$ , $\gamma_1$ , $\gamma_2$ and $\delta$? Why?\\
-In 3.3.2 we see all $\gamma_0$ , $\gamma_1$ , $\gamma_2$ and $\delta$ are either images of a logarithm or exactly a dimensionless variable. Because of these we can conclude the must not have units.
+In 3.3.2 we observe $\gamma_0$, $\gamma_1$, $\gamma_2$ and $\delta$ are either images of a logarithm or exactly a dimensionless variable. Because of these we can conclude the must not have units.
 \item[5.] What probability distribution follows $\epsilon$? Why?\\
 By definition, taking the log of a random variable with distribution $LogN(\mu = 0, \sigma^2)$, results in a random variable with distribution $N(\mu = 0, \sigma^2 )$.
 \item[6.] Use the tlm package to estimate $\beta_1$. Provide both point estimate and 95\% confidence
@@ -490,16 +490,19 @@ The estimate for $\beta_1$ is \Sexpr{beta_1_print} with [\Sexpr{left_int}, \Sexp
 for the linear regression model for PM10 levels as a function of SO2 levels, adjusting
 for season, but without any variable transformation, i.e., fitting the following linear
 regression model to the scatter plot in Figure \ref{fig:figure3} left:\\
-<<3.7, echo=TRUE, eval=TRUE, fig.cap="Ja ho pensare.", fig.width=10, fig.height=5, fig.pos="H">>=
+<<3.7.1, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the fitted model \\ref{eq:equa3}.", fig.width=10, fig.height=5, fig.pos="H">>=
 
 plot(mod, type = "diagnosis")
+@
 
+<<3.7.2, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the linear model without any variable transformation.", fig.width=10, fig.height=5, fig.pos="H">>=
 modlin <- lm(PM10 ~ SO2 + season, data = ap)
+par(mfrow = c(2, 2))
 plot(modlin)
 @
-Q-Q residuals look the same in both models. \\Residuals vs Leverage show that for both models there aren't dangerous outliers, even though in the model without the log-transformations seem closer to significant.\\
-In the case of Residuals vs Fitted we can see modlin has a bigger tail and its residuals are asymmetrically distributed, having a tail to the positive side for small fitted values.\\
-We also can see that Residuals vs Fitted and Scale-Location have a similarity with figure 3. The similarity comes from the fact that fitted values are the predictions of the model, which should resemble the distribution of SO2 so the x-axes should look alike.\\
+Q-Q residuals look the same in both models. \\Residuals vs Leverage show that for both models there aren't dangerous outliers, even though the model without the log-transformations seems closer to significant.\\
+In the case of Residuals vs Fitted we can see that the fitted model \ref{eq:equa3} has a smaller tail and its residuals are more symmetrically distributed, while the linear model without any variable transformation has a tail to the positive side for small fitted values.\\
+We also can see that Residuals vs Fitted and Scale-Location have a similarity with figure \ref{fig:figure3}. The similarity comes from the fact that fitted values are the predictions of the model, which should resemble the distribution of SO2 so the x-axes should look alike.\\
 \item[8.] According to the fitted model (\ref{eq:equa3}), what is the season-adjusted effect of a 10\% increase
 in the SO2 level on the PM10 level? Provide both point estimate and 95\% confidence
 interval. Compute the results in the two following ways:\\
@@ -522,7 +525,7 @@ The point estimate for effect using formula is \Sexpr{effect1_txt}\% with [\Sexp
 \end{enumerate}
 \item[9.] According to the fitted model (\ref{eq:equa3}), write a sentence summarizing (numerically) the
 season-adjusted relationship between PM10 and SO2. Report proper additive or relative changes and indicate what measure of the outcome has been modeled. Provide both point estimate and 95\% confidence interval.\\
-Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated to a \Sexpr{effect1_txt}\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between \Sexpr{lower_bound1} and \Sexpr{higher_bound1}\\
+Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated to a \Sexpr{effect1_txt}\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between \Sexpr{lower_bound1} and \Sexpr{higher_bound1}.\\
 \item[10.] Coefficient $\gamma_1$ in model (\ref{eq:equa2}) is known as the law of the power. Use results of the fitted
 model (\ref{eq:equa3}) to provide both point estimate and a 95\% confidence interval for $\gamma_1$.\\
 As seen in 3.3.2, $\gamma_1=\beta_1$, so we use the results from 3.3.6.\\
