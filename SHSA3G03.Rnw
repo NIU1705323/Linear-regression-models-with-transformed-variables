@@ -160,7 +160,8 @@ lines(merged.frame$age, merged.frame$hc_b, type = "l", col = 'green')
 points(merged.frame$age, merged.frame$hc_b, pch = 17, col = "green")
 
 # Títol compartit
-title("Relationship Between Head Circumference and Age Using Linear and Logarithmic Scales", outer = TRUE, line = 1)
+title("Relationship Between Head Circumference and Age Using Linear 
+      and Logarithmic Scales", outer = TRUE, line = 1)
 
 @
 
@@ -248,7 +249,8 @@ legend("bottomright", legend = c("Original", "Model", "Observations"),
        pch = c(NA, NA, 1), bty = "n")
 
 # Títol compartit
-title("Fitted Regression Models for Head Circumference in the Original Scale", outer = TRUE, line = 1)
+title("Fitted Regression Models for Head Circumference in the Original Scale",
+      outer = TRUE, line = 1)
 
 @
 \end{enumerate}
@@ -564,8 +566,8 @@ settings of the arguments” / “Explain how to decide the settings of the argu
 
 “understood by a investigator” → “understood by an investigator”
 
-“including both point estimate and 95% confidence intervals” → “including both point
-estimates and 95% confidence intervals”
+“including both point estimate and 95\% confidence intervals” → “including both point
+estimates and 95\% confidence intervals”
 
 “Z is binary indicator” → “Z is a binary indicator”
 
@@ -579,10 +581,11 @@ variability”
 “Because of these we can conclude the must not have units” → “Because of this, we can
 conclude they must not have units”
 
-“What probability distribution follows ε?” → “What probability distribution does ε follow?”
+“What probability distribution follows epsilon?” → “What probability distribution does
+epsilon follow?”
 
-“Provide both point estimate and 95% confidence interval?” → “Provide both the point
-estimate and the 95% confidence interval.”
+“Provide both point estimate and 95\% confidence interval?” → “Provide both the point
+estimate and the 95\% confidence interval.”
 
 “diagnosis plot” → “diagnostic plot” (both occurrences)
 
