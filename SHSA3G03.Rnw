@@ -492,12 +492,12 @@ The estimate for $\beta_1$ is \Sexpr{beta_1_print} with [\Sexpr{left_int}, \Sexp
 for the linear regression model for PM10 levels as a function of SO2 levels, adjusting
 for season, but without any variable transformation, i.e., fitting the following linear
 regression model to the scatter plot in Figure \ref{fig:figure3} left:\\
-<<3.7.1, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the fitted model \\ref{eq:equa3}.", fig.width=10, fig.height=5, fig.pos="H">>=
+<<3.7.1, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the fitted model \\ref{eq:equa3}.", fig.width=10, fig.height=8, fig.pos="H">>=
 
 plot(mod, type = "diagnosis")
 @
 
-<<3.7.2, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the linear model without any variable transformation.", fig.width=10, fig.height=5, fig.pos="H">>=
+<<3.7.2, echo=TRUE, eval=TRUE, fig.cap="Diagnosis plot for the linear model without any variable transformation.", fig.width=10, fig.height=8, fig.pos="H">>=
 modlin <- lm(PM10 ~ SO2 + season, data = ap)
 par(mfrow = c(2, 2))
 plot(modlin)
