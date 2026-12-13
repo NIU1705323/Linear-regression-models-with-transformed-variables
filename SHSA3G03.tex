@@ -1,0 +1,763 @@
+\documentclass[a4paper,10pt]{article}\usepackage[]{graphicx}\usepackage[]{xcolor}
+% maxwidth is the original width if it is less than linewidth
+% otherwise use linewidth (to make sure the graphics do not exceed the margin)
+\makeatletter
+\def\maxwidth{ %
+  \ifdim\Gin@nat@width>\linewidth
+    \linewidth
+  \else
+    \Gin@nat@width
+  \fi
+}
+\makeatother
+
+\definecolor{fgcolor}{rgb}{0.345, 0.345, 0.345}
+\newcommand{\hlnum}[1]{\textcolor[rgb]{0.686,0.059,0.569}{#1}}%
+\newcommand{\hlsng}[1]{\textcolor[rgb]{0.192,0.494,0.8}{#1}}%
+\newcommand{\hlcom}[1]{\textcolor[rgb]{0.678,0.584,0.686}{\textit{#1}}}%
+\newcommand{\hlopt}[1]{\textcolor[rgb]{0,0,0}{#1}}%
+\newcommand{\hldef}[1]{\textcolor[rgb]{0.345,0.345,0.345}{#1}}%
+\newcommand{\hlkwa}[1]{\textcolor[rgb]{0.161,0.373,0.58}{\textbf{#1}}}%
+\newcommand{\hlkwb}[1]{\textcolor[rgb]{0.69,0.353,0.396}{#1}}%
+\newcommand{\hlkwc}[1]{\textcolor[rgb]{0.333,0.667,0.333}{#1}}%
+\newcommand{\hlkwd}[1]{\textcolor[rgb]{0.737,0.353,0.396}{\textbf{#1}}}%
+\let\hlipl\hlkwb
+
+\usepackage{framed}
+\makeatletter
+\newenvironment{kframe}{%
+ \def\at@end@of@kframe{}%
+ \ifinner\ifhmode%
+  \def\at@end@of@kframe{\end{minipage}}%
+  \begin{minipage}{\columnwidth}%
+ \fi\fi%
+ \def\FrameCommand##1{\hskip\@totalleftmargin \hskip-\fboxsep
+ \colorbox{shadecolor}{##1}\hskip-\fboxsep
+     % There is no \\@totalrightmargin, so:
+     \hskip-\linewidth \hskip-\@totalleftmargin \hskip\columnwidth}%
+ \MakeFramed {\advance\hsize-\width
+   \@totalleftmargin\z@ \linewidth\hsize
+   \@setminipage}}%
+ {\par\unskip\endMakeFramed%
+ \at@end@of@kframe}
+\makeatother
+
+\definecolor{shadecolor}{rgb}{.97, .97, .97}
+\definecolor{messagecolor}{rgb}{0, 0, 0}
+\definecolor{warningcolor}{rgb}{1, 0, 1}
+\definecolor{errorcolor}{rgb}{1, 0, 0}
+\newenvironment{knitrout}{}{} % an empty environment to be redefined in TeX
+
+\usepackage{alltt}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{hyperref}
+\usepackage[all]{hypcap}
+%\usepackage{bbm}              % for \mathbbm
+\newcommand{\I}{\mathbb{1}}  % shortcut for indicator function
+
+\bibliographystyle{unsrt}
+
+\title{Statistics in Health Sciences \\Linear regression models with transformed variables\\ Assignment 3; Group 03}
+\author{1711342 Roger Guitart Casals; 1707055 Sergi Resina Xirgo \\ 1705323 Lucca Bergonzini Flores; 1702697 Àlex Vega Tomàs}
+\date{13/12/2026}
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\begin{document}
+\maketitle
+
+
+
+
+\section{Introduction}
+\label{sec:seccio1}
+
+The aim of this assignment is to fit linear regression models with transformed variables and interpret the fitted models in the original space of the variables. Data modeling will be performed using the R package tlm. You will apply the methods in two independent data modeling problems, which are introduced in sections \ref{sec:seccio2} and \ref{sec:seccio3}, respectively.
+
+\vspace{1cm}
+\section{Head circumference growth in children}
+\label{sec:seccio2}
+
+In this data analysis problem, our aim is to model and interpret the relationship between standards\footnote{A kind of population average.} of head circumference, in girls and boys, and age, from birth to 5 years. You will work with data provided by the World Health Organization (WHO).
+
+\subsection{Data}
+\label{sec:sub2.1}
+
+You will work with data on standards for head circumference in girls and boys from birth to 5 years, according to data provided by the WHO. The data files of interest are \texttt{hcfa-girls-0-5-zscores.xlsx} and \texttt{hcfa-boys-0-5-zscores.xlsx}, for girls and boys, respectively, which can be downloaded from 
+\url{https://www.who.int/tools/childgrowth-standards/standards/head-circumference-for-age}. 
+To download these files, go to section “Tables”, subsections “z-scores: girls” and “z-scores: boys”, and then download the Excel files under labels “Girls table- Head circumference for age: Birth to 5 years (z-scores)” and “Boys table- Head circumference for age: Birth to 5 years (z-scores)”. In each of the two \texttt{xlsx} files, the variables of interest are the child age in months, Month, and the mean\footnote{M is a mean value because it represents an average (standard) of the age-specific head circumferences in the population.} head circumference in cm, \texttt{M}. Once you have downloaded the \texttt{xlsx} files:
+
+\begin{enumerate}
+\item[1.] Read each of the \texttt{xlsx} files into a \textit{data.frame}. \textbf{Hint:} You can use the \texttt{read\_xlsx()} function in the R package readxl.
+\item[2.] Merge the two \textit{data.frames} in a single one, including three columns: age, head circumference for girls and head circumference for boys.
+\item[3.] Exclude data at birth (i.e., at month 0).
+\item[4.] Relabel the columns of the final \textit{data.frame} properly.
+\end{enumerate}
+\textbf{Show here your R code to get your final \textit{data.frame.}}
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{boys}  \hlkwb{<-} \hlkwd{read_xlsx}\hldef{(}\hlsng{"hcfa-boys-0-5-zscores.xlsx"}\hldef{)}
+\hldef{girls} \hlkwb{<-} \hlkwd{read_xlsx}\hldef{(}\hlsng{"hcfa-girls-0-5-zscores.xlsx"}\hldef{)}
+
+\hldef{boys.frame} \hlkwb{<-} \hlkwd{data.frame}\hldef{(boys)}
+\hldef{girls.frame} \hlkwb{<-} \hlkwd{data.frame}\hldef{(girls)}
+
+\hldef{merged.frame} \hlkwb{<-} \hlkwd{data.frame}\hldef{(}
+  \hlkwc{age} \hldef{= boys.frame}\hlopt{$}\hldef{Month,} \hlcom{# Potser això s'hauria de canviar}
+  \hlkwc{hc_g} \hldef{= girls.frame}\hlopt{$}\hldef{M,}
+  \hlkwc{hc_b} \hldef{= boys.frame}\hlopt{$}\hldef{M}
+\hldef{)}
+
+\hldef{merged.frame} \hlkwb{<-} \hlkwd{subset}\hldef{(merged.frame, age}\hlopt{!=}\hlnum{0}\hldef{)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+\subsection{Data visualization}
+\label{sec:sub2.2}
+
+In this section, you will graphically explore the relationship between head circumference
+and age. First, you will create and show a figure and then, you will be asked for an
+interpretation.
+
+\subsubsection{Plot design}
+\label{sec:sub2.2.1}
+
+Create a graphical visualization of the data, named Figure \ref{fig:figure1}, as follows:
+
+\begin{enumerate}
+\item[1.] Figure \ref{fig:figure1} must include two plots, one of them on the left and another on the right. 
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
+\item[2.] Both plots must represent age (in months) in the horizontal axis and head circumference (in cm) in the vertical axis.
+\item[3.] In each of the two plots, represent girls and boys all together, using different colors
+and symbols to distinguish sexes. Include a legend in the plot to identify sexes.
+\item[4.] The plot on the right must represent the age in logarithmic scale but its label values
+must be shown on the natural scale (i.e in months instead of in logarithm of months,
+which would not make sense). \textbf{Hint:} Use \texttt{plot(log = "x", ...).}
+\item[5.] For the sake of comparability, both plots must show the same labels values for the
+vertical axis. For the horizontal axis, left plot must show labels values in arithmetic
+progression (e.g., 0, 10, 20, 30, ...), while right plot must show labels values in
+geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend
+on data values (e.g., if values of head circumference or age in the data set change,
+axes labels values should update automatically). \textbf{Hint:} Use, if needed,
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hlkwd{plot}\hldef{(...,} \hlkwc{ylim} \hldef{= ...,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+\item[6.] Figure \ref{fig:figure1} must show a single title shared by the two plots, instead of a 
+\texttt{main} for each plot. \textbf{Hint:} Use
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{, ...,} \hlnum{0}\hldef{))}
+\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# left plot}
+\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# right plot}
+\hlkwd{title}\hldef{(...,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+\item[7.] Figure \ref{fig:figure1} must include a detailed caption.
+\end{enumerate}
+\textbf{Show here your R code to create Figure \ref{fig:figure1}.}
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{xleft}  \hlkwb{<-} \hlkwd{seq}\hldef{(}\hlnum{0}\hldef{,} \hlkwd{ceiling}\hldef{(}\hlkwd{max}\hldef{(merged.frame}\hlopt{$}\hldef{age)),} \hlnum{10}\hldef{)}
+\hldef{xright} \hlkwb{<-} \hlnum{2}\hlopt{^}\hlkwd{seq}\hldef{(}\hlnum{0}\hldef{,} \hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(}\hlkwd{max}\hldef{(merged.frame}\hlopt{$}\hldef{age))))}
+\hldef{ytick} \hlkwb{<-} \hlkwd{range}\hldef{(}\hlkwd{c}\hldef{(merged.frame}\hlopt{$}\hldef{hc_g, merged.frame}\hlopt{$}\hldef{hc_b))}
+
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{3}\hldef{,} \hlnum{0}\hldef{))} \hlcom{# Apartat (a)}
+
+\hlcom{# left plot }
+\hlkwd{plot}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_g,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,}
+     \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{ylim} \hldef{= ytick,}
+     \hlkwc{col} \hldef{=} \hlsng{'red'}\hldef{,}
+     \hlkwc{xlab} \hldef{=} \hlsng{"Age (in months)"}\hldef{,}
+     \hlkwc{ylab} \hldef{=} \hlsng{"Head circumference (in cm)"}\hldef{,}
+     \hlkwc{main} \hldef{=} \hlsng{"Natural scale"}\hldef{)}
+\hlkwd{points}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_g,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xleft,} \hlkwc{labels} \hldef{= xleft)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{=} \hlkwd{pretty}\hldef{(ytick),} \hlkwc{labels} \hldef{=} \hlkwd{pretty}\hldef{(ytick))}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Girls"}\hldef{,} \hlsng{"Boys"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"green"}\hldef{),} \hlkwc{lty} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{16}\hldef{,} \hlnum{17}\hldef{))}
+\hlkwd{lines}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_b,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{'green'}\hldef{)}
+\hlkwd{points}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_b,} \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"green"}\hldef{)}
+
+\hlcom{# right plot}
+\hlkwd{plot}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_g,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,} \hlkwc{log} \hldef{=} \hlsng{"x"}\hldef{,}
+     \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{ylim} \hldef{= ytick,}
+     \hlkwc{col} \hldef{=} \hlsng{'red'}\hldef{,}
+     \hlkwc{xlab} \hldef{=} \hlsng{"Age (in months)"}\hldef{,}
+     \hlkwc{ylab} \hldef{=} \hlsng{"Head circumference (in cm)"}\hldef{,}
+     \hlkwc{main} \hldef{=} \hlsng{"Logarithmic scale"}\hldef{)}
+\hlkwd{points}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_g,} \hlkwc{pch} \hldef{=} \hlnum{16}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xright,} \hlkwc{labels} \hldef{= xright)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{=} \hlkwd{pretty}\hldef{(ytick),} \hlkwc{labels} \hldef{=} \hlkwd{pretty}\hldef{(ytick))}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Girls"}\hldef{,} \hlsng{"Boys"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"green"}\hldef{),} \hlkwc{lty} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{16}\hldef{,} \hlnum{17}\hldef{))}
+\hlkwd{lines}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_b,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{'green'}\hldef{)}
+\hlkwd{points}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_b,} \hlkwc{pch} \hldef{=} \hlnum{17}\hldef{,} \hlkwc{col} \hldef{=} \hlsng{"green"}\hldef{)}
+
+\hlcom{# Títol compartit}
+\hlkwd{title}\hldef{(}\hlsng{"Relationship Between Head Circumference and Age Using Linear and Logarithmic Scales"}\hldef{,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{=} \hlnum{1}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/figure1-1} \caption[Comparison of head circumference growth in boys and girls from 1 to 60 months of age]{Comparison of head circumference growth in boys and girls from 1 to 60 months of age. The left panel represents age on a natural scale, whereas the right panel uses a logarithmic scale. Both panels show head circumference in centimeters, with different colors used to distinguish boys and girls.}\label{fig:figure1}
+\end{figure}
+
+\end{knitrout}
+
+\subsubsection{Interpretation}
+\label{sec:sub2.2.2}
+
+Explain (maximum 60 words) how Figure \ref{fig:figure1} can help in assuming an appropriate functional
+relationship between head circumference and age.
+
+The left panel of Figure \ref{fig:figure1} shows that the relationship between head circumference and age is not linear when age is represented on its natural scale. However, the right panel shows that the data for both girls and boys appear approximately linear when age is displayed on a logarithmic scale. This seems to indicate that a regression model based on $\log(\text{Age})$ could be a good choice to describe how head circumference changes with age.
+
+\subsection{Modeling}
+\label{sec:sub2.3}
+
+The investigators suspect that head circumference grows with age in a logarithmic fashion.
+Hence, they are interested in fitting the following regression model, separately for girls and
+boys (i.e., two separate models to be fitted):
+
+\begin{equation}
+\label{eq:equa1}
+M = \beta_0 + \beta \log(\text{Month}) + \epsilon,
+\qquad
+\epsilon \sim \mathcal{N}(0,\sigma^2)
+\end{equation}
+where $\beta$ is the coefficient of interest to be estimated and $\epsilon$ is the usual normally distributed
+error term.
+% 
+Assuming that \texttt{M} in model equation (\ref{eq:equa1}) is measured in cm, what are the units of $\beta_0$, $\beta$
+and $\sigma$? Why?
+\vspace{0.2cm}
+
+Since $M$ is measured in centimeters, all terms in the model must be expressed in centimeters. Therefore, $\beta_0$ has units of cm. Since $\log(\text{Month})$ is dimensionless, $\beta$ must also have units of cm so that $\beta \log(\text{Month})$ is measured in cm. Finally, $\varepsilon$ has units of cm, and therefore its standard deviation $\sigma$ is also measured in cm.
+
+\vspace{0.2cm}
+
+\subsubsection{Model fitting}
+\label{sec:sub2.3.1}
+
+\begin{enumerate}
+\item[1.] For each sex, fit model (\ref{eq:equa1}) using the R package tlm. Explain how you decide the
+setting of the arguments in the \texttt{tlm()} function.
+
+\textbf{Show here your R code.}
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{mod_g}\hlkwb{<-}\hlkwd{tlm}\hldef{(hc_g} \hlopt{~} \hlkwd{log}\hldef{(age),} \hlkwc{data}\hldef{=merged.frame,} \hlkwc{ypow} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{xpow}\hldef{=}\hlnum{0}\hldef{)}
+\hldef{mod_b}\hlkwb{<-}\hlkwd{tlm}\hldef{(hc_b} \hlopt{~} \hlkwd{log}\hldef{(age),} \hlkwc{data}\hldef{=merged.frame,} \hlkwc{ypow} \hldef{=} \hlnum{1}\hldef{,} \hlkwc{xpow}\hldef{=}\hlnum{0}\hldef{)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+Based on the tlm documentation, ypow = 1 is used because the response variable (head circumference) is not transformed, while xpow = 0 indicates that the explanatory variable (age) has been logarithmically transformed. The argument data = merged.frame identifies the data frame containing the observations used to fit the models.
+
+\item[2.] Create Figure \ref{fig:figure2} showing the fitted model in the original space of the variables,
+including the observations. Figure \ref{fig:figure2} must include two plots: one on the left for
+girls and another on the right for boys. Figure \ref{fig:figure2} must include a detailed caption.
+Comment on the most relevant aspects you consider (maximum 100 words).
+
+\textbf{Show here your R code.}
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{xtick} \hlkwb{<-} \hlkwd{seq}\hldef{(}\hlnum{0}\hldef{,} \hlkwd{ceiling}\hldef{(}\hlkwd{max}\hldef{(merged.frame}\hlopt{$}\hldef{age)),} \hlnum{10}\hldef{)}
+\hldef{ytick} \hlkwb{<-} \hlkwd{pretty}\hldef{(}\hlkwd{range}\hldef{(}\hlkwd{c}\hldef{(merged.frame}\hlopt{$}\hldef{hc_g, merged.frame}\hlopt{$}\hldef{hc_b)))}
+
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{3}\hldef{,} \hlnum{0}\hldef{))} \hlcom{# Apartat (a)}
+
+\hlcom{# left plot }
+\hlkwd{plot}\hldef{(mod_g,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{type} \hldef{=} \hlsng{"original"}\hldef{,} \hlkwc{observed} \hldef{=} \hlnum{TRUE}\hldef{,}
+     \hlkwc{xname} \hldef{=} \hlsng{"Age (in months)"}\hldef{,} \hlkwc{yname} \hldef{=} \hlsng{"Head circumference (in cm)"}\hldef{,}
+     \hlkwc{main} \hldef{=} \hlsng{"Girls"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xtick,} \hlkwc{labels} \hldef{= xtick)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ytick,} \hlkwc{labels} \hldef{= ytick)}
+\hlkwd{lines}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_g,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,} \hlkwc{col}\hldef{=}\hlsng{"red"}\hldef{)}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Original"}\hldef{,} \hlsng{"Model"}\hldef{,} \hlsng{"Observations"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"black"}\hldef{,} \hlsng{"black"}\hldef{),} \hlkwc{lty} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{1}\hldef{,} \hlnum{NA}\hldef{),}
+       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{NA}\hldef{,} \hlnum{NA}\hldef{,} \hlnum{1}\hldef{),} \hlkwc{bty} \hldef{=} \hlsng{"n"}\hldef{)}
+\hlcom{# right plot}
+\hlkwd{plot}\hldef{(mod_b,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{type} \hldef{=} \hlsng{"original"}\hldef{,} \hlkwc{observed} \hldef{=} \hlnum{TRUE}\hldef{,}
+     \hlkwc{xname} \hldef{=} \hlsng{"Age (in months)"}\hldef{,} \hlkwc{yname} \hldef{=} \hlsng{"Head circumference (in cm)"}\hldef{,}
+     \hlkwc{main} \hldef{=} \hlsng{"Boys"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xtick,} \hlkwc{labels} \hldef{= xtick)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ytick,} \hlkwc{labels} \hldef{= ytick)}
+\hlkwd{lines}\hldef{(merged.frame}\hlopt{$}\hldef{age, merged.frame}\hlopt{$}\hldef{hc_b,} \hlkwc{type} \hldef{=} \hlsng{"l"}\hldef{,} \hlkwc{col}\hldef{=}\hlsng{"red"}\hldef{)}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Original"}\hldef{,} \hlsng{"Model"}\hldef{,} \hlsng{"Observations"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"black"}\hldef{,} \hlsng{"black"}\hldef{),} \hlkwc{lty} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{1}\hldef{,} \hlnum{NA}\hldef{),}
+       \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{NA}\hldef{,} \hlnum{NA}\hldef{,} \hlnum{1}\hldef{),} \hlkwc{bty} \hldef{=} \hlsng{"n"}\hldef{)}
+
+\hlcom{# Títol compartit}
+\hlkwd{title}\hldef{(}\hlsng{"Fitted Regression Models for Head Circumference in the Original Scale"}\hldef{,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{=} \hlnum{1}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/figure2-1} \caption[Fitted model describing the relationship between head circumference and age for girls (left panel) and boys (right panel)]{Fitted model describing the relationship between head circumference and age for girls (left panel) and boys (right panel). Both plots are in the original space of the variables and include the observations.}\label{fig:figure2}
+\end{figure}
+
+\end{knitrout}
+\end{enumerate}
+
+Figure \ref{fig:figure2} shows that, for both girls and boys, the values predicted by the model are quite close to the observed values.
+We can observe that head circumference increases with age. This increase is faster during the first months and becomes slower over time
+
+
+
+\subsection{Results}
+\label{sec:sub2.4}
+
+According to the modeling results, write a paragraph (maximum 100 words) summarizing
+(including both point estimates and 95\% confidence intervals) the results for the relationship between head circumference and age. Choose additive, relative or percent changes
+properly. Indicate units and measures (i.e., mean, median, ...). The text should be easily
+understood by an investigator without advanced training in statistics.
+
+
+
+The \texttt{effectInfo()} function indicates that the effect of age can be summarized by considering multiplicative changes in age and additive changes in mean head circumference.
+
+We have used \texttt{effect()} to estimate how mean head circumference changes when age doubles. For girls, the estimated increase is
+2.35 cm, with a 95\% confidence interval ranging from 2.32 to 2.38 cm. For boys, the estimated increase is 2.31 cm,
+with a 95\% confidence interval ranging from 2.26 to 2.36 cm.
+
+These results show that mean head circumference increases with age, but the rate of growth gradually decreases.
+
+
+\vspace{1cm}
+\section{Modeling ${\mathbf{PM_{10}}}$ with ${\mathbf{SO_2}}$ in an air pollution data set}
+\label{sec:seccio3}
+
+In this second data analysis problem, our aim is to model and interpret the relationship
+between the daily maximum ${\mathrm{PM_{10}}}$ level and the daily maximum ${\mathrm{SO_2}}$ level, adjusting for
+the season (summer/winter). Specifically, we are interested in fitting a regression model
+to explain ${\mathrm{PM_{10}}}$ level with ${\mathrm{SO_2}}$ level and the season indicator.
+
+\subsection{Data}
+\label{sec:sub3.1}
+
+You will work with the data set \texttt{ap}, stored in the \texttt{ap.RData} file. 
+The \textit{data.frame} \texttt{ap} is a clean version of the raw 
+data\footnote{\url{https://vincentarelbundock.github.io/Rdatasets/doc/texmex/summer.html}} 
+on air pollution from Leeds (U.K.) city centre, collected from 1994 to 1998. 
+The \texttt{ap} data set includes the following variables:
+
+\begin{enumerate}
+\item[$\bullet$] \texttt{O3}: Daily maximum ozone in ppb (parts per billion).
+\item[$\bullet$] \texttt{NO2}: Daily maximum ${\mathrm{NO_2}}$ in ppb.
+\item[$\bullet$] \texttt{NO}: Daily maximum ${\mathrm{NO}}$ in ppb.
+\item[$\bullet$] \texttt{SO2}: Daily maximum ${\mathrm{SO_2}}$ in ppb.
+\item[$\bullet$] \texttt{PM10}: Daily maximum ${\mathrm{PM_{10}}}$ in µg/m3.
+\item[$\bullet$] \texttt{season}: A factor with levels summer (for observations that correspond to the months
+of April to July inclusive) and winter (for observations that correspond to the
+months of November to February inclusive).
+\end{enumerate}
+
+Data can be loaded with
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlkwd{load}\hldef{(}\hlsng{"ap.RData"}\hldef{)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+
+\subsection{Data visualization}
+\label{sec:sub3.2}
+
+In this section, you will graphically explore the relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels,
+taking into account the season indicator. First, you will create and show a figure and then,
+you will be asked for an interpretation
+
+\subsubsection{Plot design}
+\label{sec:sub3.2.1}
+
+Create a graphical visualization of the data, named Figure \ref{fig:figure3}, as follows:
+
+\begin{enumerate}
+\item[1.] Figure \ref{fig:figure3} must include two plots, one of them on the left and another on the right. 
+\textbf{Hint:} Use \texttt{par(mfrow = c(1, 2), ...).}
+\item[2.] Both plots must represent ${\mathrm{SO_2}}$ levels (in ppb) in the horizontal axis and ${\mathrm{PM_{10}}}$ levels (in ${\mathrm{\mu g/m^3}}$) in the vertical axis.
+\item[3.] In each of the two plots, represent data for the two seasons together, using different
+colors and symbols to distinguish seasons. Include a legend in the plot to identify
+seasons.
+\item[4.] The plot on the right must represent both ${\mathrm{SO_2}}$ and ${\mathrm{PM_{10}}}$ 
+levels in logarithmic scale but their labels values must be shown in the natural scale 
+(i.e., in ppb and ${\mathrm{\mu g/m^3}}$,
+respectively, instead of in logarithm of ppb and logarithm of ${\mathrm{\mu g/m^3}}$, which would
+not make sense). \textbf{Hint:} Use \texttt{plot(log = "xy", ...).}
+\item[5.] For the right plot, both horizontal and vertical axes must show labels values in
+geometric progression of ratio 2 (e.g., 1, 2, 4, 8, ...). Your code should not depend
+on data values (e.g., if values of ${\mathrm{PM_{10}}}$ or ${\mathrm{SO_2}}$ in the data set change, axes labels
+values should update automatically). \textbf{Hint:} Use, if needed,
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hlkwd{plot}\hldef{(...,} \hlkwc{ylim} \hldef{= ...,} \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+\item[6.] Figure \ref{fig:figure3} must show a single title shared by the two plots, instead of a 
+\texttt{main} for each plot. \textbf{Hint:} Use
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlcom{# you need to fill in "..." with convenient values and/or argument = value}
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{, ...,} \hlnum{0}\hldef{))}
+\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# left plot}
+\hlkwd{plot}\hldef{(...,} \hlkwc{main} \hldef{=} \hlsng{""}\hldef{, ...)} \hlcom{# right plot}
+\hlkwd{title}\hldef{(...,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{= ...)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+\item[7.] Figure \ref{fig:figure3} must include a detailed caption.
+\end{enumerate}
+\textbf{Show here your R code to create Figure \ref{fig:figure3}.}
+
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{1}\hldef{,} \hlnum{2}\hldef{),} \hlkwc{oma} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{0}\hldef{,} \hlnum{0}\hldef{,} \hlnum{3}\hldef{,} \hlnum{0}\hldef{))} \hlcom{# Apartat (a)}
+\hldef{ap_summer} \hlkwb{<-} \hlkwd{subset}\hldef{(ap, season}\hlopt{==}\hlsng{"summer"}\hldef{)}
+\hldef{ap_winter} \hlkwb{<-} \hlkwd{subset}\hldef{(ap, season}\hlopt{==}\hlsng{"winter"}\hldef{)}
+
+\hldef{xleft}  \hlkwb{<-} \hlkwd{pretty}\hldef{(}\hlkwd{range}\hldef{(ap}\hlopt{$}\hldef{SO2))}
+\hldef{yleft}  \hlkwb{<-} \hlkwd{pretty}\hldef{(}\hlkwd{range}\hldef{(ap}\hlopt{$}\hldef{PM10))}
+\hldef{xright} \hlkwb{<-} \hlnum{2}\hlopt{^}\hlkwd{seq}\hldef{(}\hlnum{0}\hldef{,} \hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(}\hlkwd{max}\hldef{(ap}\hlopt{$}\hldef{SO2))))}
+\hldef{yright} \hlkwb{<-} \hlnum{2}\hlopt{^}\hlkwd{seq}\hldef{(}\hlnum{0}\hldef{,} \hlkwd{ceiling}\hldef{(}\hlkwd{log2}\hldef{(}\hlkwd{max}\hldef{(ap}\hlopt{$}\hldef{PM10))))}
+
+\hlcom{# left plot }
+\hlkwd{plot}\hldef{(}\hlkwc{x}\hldef{=ap_summer}\hlopt{$}\hldef{SO2,} \hlkwc{y}\hldef{=ap_summer}\hlopt{$}\hldef{PM10,} \hlkwc{pch}\hldef{=}\hlnum{25}\hldef{,}
+     \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{,}
+     \hlkwc{xlab} \hldef{=} \hlsng{"SO2 (in ppb)"}\hldef{,}
+     \hlkwc{ylab} \hldef{=} \hlkwd{expression}\hldef{(}\hlkwd{paste}\hldef{(}\hlsng{"PM10 (in "}\hldef{, mu,} \hlsng{"g/m"}\hlopt{^}\hlnum{3}\hldef{,} \hlsng{")"}\hldef{)),}
+     \hlkwc{main} \hldef{=} \hlsng{"Natural scale"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xleft,} \hlkwc{labels} \hldef{= xleft)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yleft,} \hlkwc{labels} \hldef{= yleft)}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Summer"}\hldef{,} \hlsng{"Winter"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"blue"}\hldef{),} \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{25}\hldef{,}\hlnum{24}\hldef{))}
+\hlkwd{points}\hldef{(}\hlkwc{x}\hldef{=ap_winter}\hlopt{$}\hldef{SO2,} \hlkwc{y}\hldef{=ap_winter}\hlopt{$}\hldef{PM10,} \hlkwc{col}\hldef{=}\hlsng{"blue"}\hldef{,} \hlkwc{pch}\hldef{=}\hlnum{24}\hldef{)}
+
+
+\hlcom{# right plot}
+\hlkwd{plot}\hldef{(}\hlkwc{x}\hldef{=ap_summer}\hlopt{$}\hldef{SO2,} \hlkwc{y}\hldef{=ap_summer}\hlopt{$}\hldef{PM10,} \hlkwc{pch}\hldef{=}\hlnum{25}\hldef{,} \hlkwc{log} \hldef{=} \hlsng{"xy"}\hldef{,}
+     \hlkwc{xaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlkwc{yaxt} \hldef{=} \hlsng{"n"}\hldef{,} \hlcom{# No dibuixar els eixos per defecte}
+     \hlkwc{col} \hldef{=} \hlsng{"red"}\hldef{,}
+     \hlkwc{xlab} \hldef{=} \hlsng{"SO2 (in ppb)"}\hldef{,}
+     \hlkwc{ylab} \hldef{=} \hlkwd{expression}\hldef{(}\hlkwd{paste}\hldef{(}\hlsng{"PM10 (in "}\hldef{, mu,} \hlsng{"g/m"}\hlopt{^}\hlnum{3}\hldef{,} \hlsng{")"}\hldef{)),}
+     \hlkwc{main} \hldef{=} \hlsng{"Logarithmic scale"}\hldef{)}
+\hlkwd{axis}\hldef{(}\hlnum{1}\hldef{,} \hlkwc{at} \hldef{= xright,} \hlkwc{labels} \hldef{= xright)}
+\hlkwd{axis}\hldef{(}\hlnum{2}\hldef{,} \hlkwc{at} \hldef{= yright,} \hlkwc{labels} \hldef{= yright)}
+\hlkwd{legend}\hldef{(}\hlsng{"bottomright"}\hldef{,} \hlkwc{legend} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"Summer"}\hldef{,} \hlsng{"Winter"}\hldef{),}
+       \hlkwc{col} \hldef{=} \hlkwd{c}\hldef{(}\hlsng{"red"}\hldef{,} \hlsng{"blue"}\hldef{),} \hlkwc{pch} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{25}\hldef{,}\hlnum{24}\hldef{))}
+\hlkwd{points}\hldef{(}\hlkwc{x}\hldef{=ap_winter}\hlopt{$}\hldef{SO2,} \hlkwc{y}\hldef{=ap_winter}\hlopt{$}\hldef{PM10,} \hlkwc{col}\hldef{=}\hlsng{"blue"}\hldef{,} \hlkwc{pch}\hldef{=}\hlnum{24}\hldef{)}
+
+\hlcom{# Títol compartit}
+\hlkwd{title}\hldef{(}\hlsng{"Test title"}\hldef{,} \hlkwc{outer} \hldef{=} \hlnum{TRUE}\hldef{,} \hlkwc{line} \hldef{=} \hlnum{1}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/figure3-1} \caption[Ja ho pensare]{Ja ho pensare.}\label{fig:figure3}
+\end{figure}
+
+\end{knitrout}
+
+\subsubsection{Interpretation}
+\label{sec:sub3.2.2}
+
+Explain (maximum 60 words) how Figure \ref{fig:figure3} can help in assuming an appropriate functional
+relationship between ${\mathrm{PM_{10}}}$ and ${\mathrm{SO_2}}$ levels
+
+We can see a roughly linear plot in the log-log plot of Figure \ref{fig:figure3},
+which suggests a functional relationship akin to a power law in the natural scale.
+Winter points tend to lie above summer points with this gap increasing as SO2 grows,
+suggesting a seasonal multiplicative effect (due to being in log-log space).
+
+\subsection{Modeling}
+\label{sec:sub3.3}
+The investigators are interested in fitting the following power law for ${\mathrm{PM_{10}}}$ levels as a
+function of ${\mathrm{SO_2}}$ levels and season. Specifically, the model to be fitted is
+\begin{equation}
+\label{eq:equa2}
+P = \gamma_0 S^{\gamma_1} \gamma_2 ^ Z \delta,
+\end{equation}
+where:
+\begin{enumerate}
+\item[$\bullet$] P is a dimensionless version of PM10 defined as $P = \frac{PM_{10}}{1 \mu g/m^3}$ (i.e., P has no units),
+\item[$\bullet$] S is a dimensionless version of SO2 defined as S = $\frac{SO_2}{1ppb}$ (i.e., S has no units),
+\item[$\bullet$] Z is a binary indicator of season defined as Z = 0 for summer and Z = 1 for winter (i.e., Z has no units),
+\item[$\bullet$] $\gamma_0$, $\gamma_1$ and $\gamma_2$ are unknown coefficients to be estimated,
+\item[$\bullet$] $\delta$, assumed to follow a $LogN(\mu = 0, \sigma^2 )$ distribution, is a multiplicative error term to account for the part of the variability of PM10 that is not explained by SO2
+and season.
+\end{enumerate}
+
+\begin{enumerate}
+\item[1.] Prove, showing all your mathematical derivations, that model (\ref{eq:equa2}) can be rewritten
+as the following linear regression model:\\
+\begin{equation}
+\log(P) = \beta_0 + \beta_1 \log(S) + \beta_2 Z + \epsilon
+\label{eq:equa3}
+\end{equation}
+As $P$, $S$, $\delta$ always take positive values, so should the estimated values for $\gamma_0$ and $\gamma_2$ (so we impose it). Considering this, we can take the logarithm of both sides of (\ref{eq:equa2}) and use logarithm properties to separate the terms.
+\begin{equation}
+\log(P) = \log(\gamma_0 S^{\gamma_1} \gamma_2 ^ Z \delta) \iff \log(P) = \log(\gamma_0) + \gamma_1 \log(S) + Z \log(\gamma_2) + \log(\delta)
+\nonumber
+\end{equation}
+Now, re-writing the functions of $\gamma$ as $\beta$ and $\log(\delta)$ as $\epsilon$, we get what we required. Note that because of the image of the logarithm is only positive, the restrictions on $\gamma$ do not apply to $\beta$.
+\begin{equation}
+\iff \log(P) = \beta_0 + \beta_1 \log(S) + \beta_2 Z + \epsilon
+\nonumber
+\end{equation}
+\item[2.] Write $\beta_0$, $\beta_1$, $\beta_2$ and $\epsilon$ as a function of $\gamma_0$, $\gamma_1$, $\gamma_2$ and $\delta$.
+\begin{enumerate}
+\item[$\bullet$] $\beta_0(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\gamma_0)$
+\item[$\bullet$] $\beta_1(\gamma_0, \gamma_1, \gamma_2, \delta)=\gamma_1$
+\item[$\bullet$] $\beta_2(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\gamma_2)$
+\item[$\bullet$] $\epsilon(\gamma_0, \gamma_1, \gamma_2, \delta)=\log(\delta)$
+\end{enumerate}
+\item[3.] What are the units of $\beta_0$ , $\beta_1$ , $\beta_2$ and $\epsilon$? Why?\\
+$\log(P)$ and $\log(S)$ are dimensionless because they are images of a logarithm and Z is dimensionless by definition. This and (\ref{eq:equa3}) imply $\beta_0$, $\beta_1$, $\beta_2$, $\epsilon$ must have the same units as $\log(P)$ which are none.
+\item[4.] What are the units of $\gamma_0$ , $\gamma_1$ , $\gamma_2$ and $\delta$? Why?\\
+In 3.3.2 we observe $\gamma_0$, $\gamma_1$, $\gamma_2$ and $\delta$ are either images of a logarithm or exactly a dimensionless variable. Because of this we can conclude they must not have units.
+\item[5.] What probability distribution follows $\epsilon$? Why?\\
+By definition, taking the log of a random variable with distribution $LogN(\mu = 0, \sigma^2)$, results in a random variable with distribution $N(\mu = 0, \sigma^2 )$.
+\item[6.] Use the tlm package to estimate $\beta_1$. Provide both point estimate and 95\% confidence
+interval?\\
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{ap[[}\hlsng{"logP"}\hldef{]]}\hlkwb{<-}\hlkwd{log}\hldef{(ap[[}\hlsng{"PM10"}\hldef{]])}
+\hldef{ap[[}\hlsng{"logS"}\hldef{]]}\hlkwb{<-}\hlkwd{log}\hldef{(ap[[}\hlsng{"SO2"}\hldef{]])}
+\hldef{mod}\hlkwb{<-}\hlkwd{tlm}\hldef{(logP} \hlopt{~} \hldef{logS} \hlopt{+} \hldef{season,} \hlkwc{data}\hldef{=ap,} \hlkwc{ypow}\hldef{=}\hlnum{0}\hldef{,} \hlkwc{xpow}\hldef{=}\hlnum{0}\hldef{)}
+\hldef{beta_1}\hlkwb{<-}\hldef{mod}\hlopt{$}\hldef{model}\hlopt{$}\hldef{coefficients[}\hlnum{2}\hldef{]}
+\hldef{beta_1_print}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, beta_1)}
+\hldef{interval}\hlkwb{<-}\hlkwd{confint}\hldef{(mod}\hlopt{$}\hldef{model,} \hlkwc{parm} \hldef{=} \hlsng{"logS"}\hldef{,} \hlkwc{level} \hldef{=} \hlnum{0.95}\hldef{)}
+\hldef{left_int}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, interval[}\hlnum{1}\hldef{])}
+\hldef{right_int}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, interval[}\hlnum{2}\hldef{])}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+The estimate for $\beta_1$ is 0.26 with [0.24, 0.29] as 95\% confidence interval.
+\item[7.] Show a diagnosis plot for the fitted model (\ref{eq:equa3}) and the corresponding diagnosis plot
+for the linear regression model for PM10 levels as a function of SO2 levels, adjusting
+for season, but without any variable transformation, i.e., fitting the following linear
+regression model to the scatter plot in Figure \ref{fig:figure3} left:\\
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hlkwd{plot}\hldef{(mod,} \hlkwc{type} \hldef{=} \hlsng{"diagnosis"}\hldef{)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/3.7.1-1} \caption{Diagnosis plot for the fitted model \ref{eq:equa3}.}\label{fig:3.7.1}
+\end{figure}
+
+\end{knitrout}
+
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{modlin} \hlkwb{<-} \hlkwd{lm}\hldef{(PM10} \hlopt{~} \hldef{SO2} \hlopt{+} \hldef{season,} \hlkwc{data} \hldef{= ap)}
+\hlkwd{par}\hldef{(}\hlkwc{mfrow} \hldef{=} \hlkwd{c}\hldef{(}\hlnum{2}\hldef{,} \hlnum{2}\hldef{))}
+\hlkwd{plot}\hldef{(modlin)}
+\end{alltt}
+\end{kframe}\begin{figure}[H]
+\includegraphics[width=\maxwidth]{figure/3.7.2-1} \caption[Diagnosis plot for the linear model without any variable transformation]{Diagnosis plot for the linear model without any variable transformation.}\label{fig:3.7.2}
+\end{figure}
+
+\end{knitrout}
+Q-Q residuals look the same in both models. \\Residuals vs Leverage shows that for both models there are no dangerous outliers, even though the model without the log-transformations seems closer to significant.\\
+In the case of Residuals vs Fitted we can see that the fitted model \ref{eq:equa3} has a smaller tail and its residuals are more symmetrically distributed, while the linear model without any variable transformation has a tail on the positive side for small fitted values.\\
+We also can see that Residuals vs Fitted and Scale-Location have a similarity to Figure \ref{fig:figure3}. The similarity comes from the fact that fitted values are the predictions of the model, which should resemble the distribution of SO2 so the x-axes should look alike.\\
+\item[8.] According to the fitted model (\ref{eq:equa3}), what is the season-adjusted effect of a 10\% increase
+in the SO2 level on the PM10 level? Provide both point estimate and 95\% confidence
+interval. Compute the results in the following two ways:\\
+\begin{enumerate}
+\item Using the effect() function in the tlm package.
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{effect1}\hlkwb{<-}\hlkwd{effect}\hldef{(mod,} \hlkwc{r}\hldef{=}\hlnum{10}\hldef{)}
+\end{alltt}
+\begin{verbatim}
+## 
+## Computing effects...
+\end{verbatim}
+\begin{alltt}
+\hldef{effect1_txt}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, effect1}\hlopt{$}\hldef{effect}\hlopt{$}\hldef{Estimate)}
+\hldef{lower_bound1}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, effect1}\hlopt{$}\hldef{effect}\hlopt{$}\hldef{`lower95%`)}
+\hldef{higher_bound1}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{, effect1}\hlopt{$}\hldef{effect}\hlopt{$}\hldef{`upper95%`)}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+The point estimate for effect using tlm package is 2.53\% with [2.27, 2.79] as 95\% confidence interval.
+\item Using the formula for the effect.
+\begin{knitrout}
+\definecolor{shadecolor}{rgb}{0.969, 0.969, 0.969}\color{fgcolor}\begin{kframe}
+\begin{alltt}
+\hldef{effect2_txt}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlnum{100}\hlopt{*}\hldef{(}\hlnum{1.1}\hlopt{^}\hldef{beta_1}\hlopt{-}\hlnum{1}\hldef{))}
+\hldef{lower_bound2}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlnum{100}\hlopt{*}\hldef{(}\hlnum{1.1}\hlopt{^}\hldef{interval[}\hlnum{1}\hldef{]}\hlopt{-}\hlnum{1}\hldef{))}
+\hldef{higher_bound2}\hlkwb{<-}\hlkwd{sprintf}\hldef{(}\hlsng{"%.2f"}\hldef{,} \hlnum{100}\hlopt{*}\hldef{(}\hlnum{1.1}\hlopt{^}\hldef{interval[}\hlnum{2}\hldef{]}\hlopt{-}\hlnum{1}\hldef{))}
+\end{alltt}
+\end{kframe}
+\end{knitrout}
+The point estimate for effect using formula is 2.53\% with [2.27, 2.79] as 95\% confidence interval.
+\end{enumerate}
+\item[9.] According to the fitted model (\ref{eq:equa3}), write a sentence summarizing (numerically) the
+season-adjusted relationship between PM10 and SO2. Report proper additive or relative changes and indicate what measure of the outcome has been modeled. Provide both point estimate and 95\% confidence interval.\\
+Under the fitted model and adjusting for season, a 10\% increase in the geometric mean of PM10 is associated with a 2.53\% increase in the geometric mean of SO2 levels and with 95\% confidence, it lies between 2.27 and 2.79.\\
+\item[10.] Coefficient $\gamma_1$ in model (\ref{eq:equa2}) is known as the power-law. Use the results of the fitted
+model (\ref{eq:equa3}) to provide both point estimate and a 95\% confidence interval for $\gamma_1$.\\
+As seen in 3.3.2, $\gamma_1=\beta_1$, so we use the results from 3.3.6.\\
+The estimate for $\gamma_1$ is 0.26 with [0.24, 0.29] as 95\% confidence interval.
+\end{enumerate}
+
+\vspace{1cm}
+
+\section{Use of artificial intelligence}
+\label{sec:seccio4}
+
+Artificial Intelligence, more accurately Large Language Models (LLMs), have been
+used to spell check this project. Here is the exact
+prompt and answer of the one time they were used:
+
+\textbf{Prompt:} 
+
+\begin{verbatim}
+Can you find any spelling/grammatical mistakes in this project?
+[sent a copy of the project]
+\end{verbatim}
+
+\textbf{Answer:}
+
+\begin{verbatim}
+Yes. Here are the main spelling/grammatical/wording issues I found, with suggested corrections.
+I’m not listing every stylistic preference, only clear mistakes or awkward/incorrect English.
+
+Clear grammar/spelling issues
+“two separated models” → “two separate models”
+
+“Explain how do you decide the setting of the arguments” → “Explain how you decide the
+settings of the arguments” / “Explain how to decide the settings of the arguments”
+
+“Comment the most relevant aspects” → “Comment on the most relevant aspects”
+
+“understood by a investigator” → “understood by an investigator”
+
+“including both point estimate and 95% confidence intervals” → “including both point
+estimates and 95% confidence intervals”
+
+“Z is binary indicator” → “Z is a binary indicator”
+
+“for accounting for the part of the variability” → “to account for the part of the 
+variability”
+
+“take the logarithm in both sides” → “take the logarithm of both sides”
+
+“which are non” → “which are none” / “i.e., they are dimensionless”
+
+“Because of these we can conclude the must not have units” → “Because of this, we can
+conclude they must not have units”
+
+“What probability distribution follows ε?” → “What probability distribution does ε follow?”
+
+“Provide both point estimate and 95% confidence interval?” → “Provide both the point
+estimate and the 95% confidence interval.”
+
+“diagnosis plot” → “diagnostic plot” (both occurrences)
+
+“Residuals vs Leverage show” → “Residuals vs Leverage shows”
+
+“there aren’t dangerous outliers” → “there are no dangerous outliers” / “there aren’t
+any dangerous outliers”
+
+“closer to significant” → “closer to significance” / “more significant”
+
+“We also can see” → “We can also see”
+
+“have a similarity with figure” → “are similar to Figure”
+
+“a tail to the positive side” → “a tail on the positive side”
+
+“associated to” → “associated with”
+
+“known as the law of the power” → “known as the power-law exponent” /
+“the power-law coefficient”
+
+“Use results of the fitted model” → “Use the results of the fitted model”
+
+“in the two following ways” → “in the following two ways”
+
+“In 3.3.2” → “In Section 3.3.2”
+
+“labels values” → “label values” / “axis labels” (multiple occurrences)
+
+“in the horizontal/vertical axis” → “on the horizontal/vertical axis”
+(multiple occurrences)
+
+“in logarithmic scale” / “in natural scale” → “on a logarithmic scale” /
+“on the natural scale”
+
+“i.e in ppb” → “i.e., in ppb”
+
+“1ppb” → “1 ppb”
+
+Placeholder/non-English text
+fig.cap="Ja ho pensare." is not English and is a placeholder. It should be replaced 
+by a detailed English caption, e.g. “Scatter plots of PM10 versus SO2 by season on 
+natural and logarithmic scales.”
+
+title("Test title", ...) is also a placeholder and should be replaced with a proper 
+title.
+
+Important non-spelling error
+In Section 3.8.2, the text prints 2.53 but should probably print
+2.53. This is a copy-paste/correctness bug rather than a spelling mistake.
+\end{verbatim}
+
+
+\textbf{Model and Version:} It was generated using Deepseek
+
+\textbf{Reflection:} This project has been aided by LLMs in spell checking and
+a final review of its grammar. The answer it gave also pointed towards a placeholder 
+text we forgot to change, we it aided us there.
+Our use of AI has been contained and minor, as, in an academic environment
+where our goal is to learn, we consider the use of these tools counter-productive.
+Thus, our final product and the process of creating it have not been extensively
+influenced by AI.
+
+
+
+
+
+
+\vspace{1cm}
+\begin{thebibliography}{9} 
+\end{thebibliography}
+
+\end{document}
